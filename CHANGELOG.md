@@ -6,13 +6,14 @@ Every version of JQuanta Health, newest first. The version on top, with "Not rel
 
 Not released yet.
 
-The first version, with epidemics, hospitals and medicines, in eight exercises. Four of them are new, and four come from JQuanta Biology and JQuanta Geography.
+The first version, with epidemics, hospitals and medicines, in nine exercises. Five of them are new, and four come from JQuanta Biology and JQuanta Geography.
 
 ### The exercises
 
 - [Which pump made these people ill?](https://jquanta.dev/health/exercises/docs/level-1/1_which_pump/which_pump.html): find the source of the cholera of 1854 with the map of John Snow, and find out if his measure helped.
 - [Why don't you take three pills at once?](https://jquanta.dev/health/exercises/docs/level-1/2_three_pills_at_once/three_pills_at_once.html): compare two real medicines, and see what happens if you forget one.
 - [How far is the nearest intensive care?](https://jquanta.dev/health/exercises/docs/level-2/4_the_nearest_icu/the_nearest_icu.html): divide the Netherlands over its hospitals, close one, and fill a whole region.
+- [Did the vaccine stop the measles?](https://jquanta.dev/health/exercises/docs/level-2/5_did_the_vaccine_stop_measles/did_the_vaccine_stop_measles.html): find the answer in 86 years of numbers from England and Wales, and find the years that can't be true.
 - [How does an epidemic travel across a country?](https://jquanta.dev/health/exercises/docs/level-3/1_an_epidemic_on_the_map/an_epidemic_on_the_map.html): let a virus travel over a map with a slider, close the roads, and compare it with the spring of 2020.
 - From JQuanta Biology: [How does measles go through a school?](https://jquanta.dev/health/exercises/docs/level-2/1_measles_at_school/measles_at_school.html), [What does flattening the curve change?](https://jquanta.dev/health/exercises/docs/level-2/2_flatten_the_curve/flatten_the_curve.html) and [How do bacteria beat an antibiotic?](https://jquanta.dev/health/exercises/docs/level-3/2_bacteria_that_beat_a_drug/bacteria_that_beat_a_drug.html)
 - From JQuanta Geography: [Where do you put five ambulance stations?](https://jquanta.dev/health/exercises/docs/level-2/3_ambulance_stations/ambulance_stations.html)
@@ -25,6 +26,6 @@ The first version, with epidemics, hospitals and medicines, in eight exercises. 
 ### The library
 
 - `SirState` has the three groups of an epidemic, and knows the next day. `District` is a square of 10 kilometers with its people.
-- `CholeraAddress` and `OutbreakDay` have the numbers of John Snow, and `Admissions` the patients of 2020.
+- `CholeraAddress` and `OutbreakDay` have the numbers of John Snow, `Admissions` the patients of 2020, and `MeaslesYear` the measles of one year.
 - `Region` knows how far it is if you can't go through the water, for the squares of `PopulationCell`. `ServicePoint` is a place where people get help, such as a hospital.
 - `Medicine` knows how much of it is left in your body.

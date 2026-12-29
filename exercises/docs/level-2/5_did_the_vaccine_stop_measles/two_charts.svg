@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#222" role="img" aria-label="Two small charts of measles in England and Wales, from 1940 to 2025. The deaths fall fast, long before the vaccine of 1968. The people with measles go up and down, and only fall after 1968.">
+<rect width="800" height="420" rx="12" fill="#f4f7fb"/>
+<text x="400" y="46" text-anchor="middle" font-size="24" font-weight="bold">Which chart tells the story?</text>
+<rect x="20" y="70" width="370" height="325" rx="10" fill="#fff"/>
+<text x="205" y="100" text-anchor="middle" font-size="19" font-weight="bold">Died of measles</text>
+<line x1="147" y1="118" x2="147" y2="335" stroke="#2f8f4e" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="155" y="134" font-size="15" fill="#23753d">1968: the vaccine</text>
+<polyline points="35,193 39,145 43,259 47,207 51,295 55,214 59,301 63,228 67,281 71,284 75,298 79,282 83,312 87,295 91,328 95,306 99,330 103,319 107,327 111,319 115,330 119,310 123,329 127,314 131,323 135,316 139,322 143,319 147,327 151,329 155,328 159,330 163,330 167,330 171,332 175,332 179,333 183,331 187,332 191,332 195,331 199,333 203,333 207,332 211,333 215,333 219,333 223,334 227,332 231,335 235,335 239,335 243,335 247,334 251,335 255,335 259,335 263,335 267,335 271,335 275,335 279,335 283,335 287,335 291,335 295,335 299,335 303,335 307,335 311,335 315,335 319,335 323,335 327,335 331,335 335,335 339,335 343,335 347,335 351,334 355,335 359,335 363,335 367,334 371,334 375,335" fill="none" stroke="#b3372b" stroke-width="3" stroke-linejoin="round"/>
+<line x1="35" y1="335" x2="375" y2="335" stroke="#555" stroke-width="1.5"/>
+<text x="35" y="356" font-size="14" fill="#555">1940</text><text x="375" y="356" text-anchor="end" font-size="14" fill="#555">2025</text>
+<text x="205" y="380" text-anchor="middle" font-size="16">“It was going down already.”</text>
+<rect x="410" y="70" width="370" height="325" rx="10" fill="#fff"/>
+<text x="595" y="100" text-anchor="middle" font-size="19" font-weight="bold">Had measles</text>
+<line x1="537" y1="118" x2="537" y2="335" stroke="#2f8f4e" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="545" y="134" font-size="15" fill="#23753d">1968: the vaccine</text>
+<polyline points="425,233 429,233 433,264 437,241 441,296 445,224 449,295 453,237 457,236 461,239 465,243 469,182 473,238 477,199 481,298 485,162 489,295 493,177 497,270 501,201 505,295 509,145 513,289 517,185 521,259 525,210 529,249 533,220 537,276 541,300 545,259 549,301 553,299 557,297 561,308 565,299 569,321 573,292 577,304 581,316 585,300 589,322 593,312 597,309 601,320 605,311 609,315 613,325 617,314 621,328 625,332 629,333 633,332 637,333 641,331 645,333 649,334 653,334 657,334 661,334 665,334 669,334 673,334 677,334 681,334 685,334 689,334 693,334 697,334 701,334 705,334 709,334 713,334 717,333 721,335 725,335 729,335 733,335 737,334 741,335 745,335 749,335 753,335 757,335 761,331 765,333" fill="none" stroke="#1f5fa8" stroke-width="3" stroke-linejoin="round"/>
+<line x1="425" y1="335" x2="765" y2="335" stroke="#555" stroke-width="1.5"/>
+<text x="425" y="356" font-size="14" fill="#555">1940</text><text x="765" y="356" text-anchor="end" font-size="14" fill="#555">2025</text>
+<text x="595" y="380" text-anchor="middle" font-size="16">“It went down after the vaccine.”</text>
+</svg>

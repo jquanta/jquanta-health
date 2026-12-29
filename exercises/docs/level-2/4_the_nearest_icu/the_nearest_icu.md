@@ -193,4 +193,4 @@ Finished, or really stuck? There is a solution as well. Ask your parent or teach
 - **The beds:** [The Dutch COVID-19 approach: regional differences in a small country](https://pmc.ncbi.nlm.nih.gov/articles/PMC7450952/) (2020). **The patients who went to other hospitals:** [a study of these transfers](https://pmc.ncbi.nlm.nih.gov/articles/PMC8897726) (2022), and [NL Times](https://nltimes.nl/2020/04/08/first-drop-covid-19-patients-treated-icu-since-pandemic-began), about Germany.
 - **Which hospitals have intensive care:** in 2021, there were 81 of them, in [this study](https://pmc.ncbi.nlm.nih.gov/articles/PMC8381710/).
 
-**Next:** [How does an epidemic travel across a country?](../../level-3/1_an_epidemic_on_the_map/an_epidemic_on_the_map.md), about the wave that filled those beds.
+**Next:** [Did the vaccine stop the measles?](../5_did_the_vaccine_stop_measles/did_the_vaccine_stop_measles.md), with 86 years of numbers.

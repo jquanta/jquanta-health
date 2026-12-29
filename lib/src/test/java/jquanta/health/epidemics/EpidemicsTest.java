@@ -63,6 +63,8 @@ public class EpidemicsTest {
         assertEquals(new Admissions("Limburg", 1_117_201, LocalDate.of(2020, 3, 17), 40), rows.getFirst());
         List<CholeraAddress> addresses = CholeraAddress.fromResource("/epidemics/deaths.csv");
         assertEquals(3, addresses.getFirst().deaths());
+        assertEquals(List.of(new MeaslesYear(1961, 763_531, 152), new MeaslesYear(1962, 184_895, 39)),
+                MeaslesYear.fromResource("/epidemics/measles.csv"));
         assertEquals(51.5134, addresses.getFirst().place().latitude(), 1e-9);
     }
 }
