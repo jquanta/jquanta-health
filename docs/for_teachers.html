@@ -96,7 +96,7 @@ code span.co, code span.at { color: light-dark(#6b7280, #9aa3af); }
 <nav><a class="home" href="../index.html">← JQuanta Health</a></nav>
 <h1 id="for-teachers-choose-a-health-exercise">For teachers: choose a
 health exercise</h1>
-<p><strong>Eight exercises in which students answer a question about
+<p><strong>Nine exercises in which students answer a question about
 illness, hospitals and medicines, with real data and a program of their
 own. This page helps you choose one, prepare it and discuss
 it.</strong></p>
@@ -126,16 +126,20 @@ and what you can do for all of them. That is called public health.</p>
 <p><strong>It can come close.</strong> Students may have lost somebody
 in the COVID-19 epidemic, or take a medicine every day. Tell them before
 you start what an exercise is about. In Which pump made these people
-ill?, a baby dies on the page.</p>
+ill?, a baby dies on the page. Did the vaccine stop the measles? counts
+people who died of measles. Families think differently about
+vaccinations: keep to the numbers, and don&#39;t ask what a student or their
+family did.</p>
 <p><strong>It is not advice.</strong> The page about medicines says so
 at the top. If a student asks about their own medicine, send them to a
 doctor or a pharmacist.</p>
 <p><strong>A model is not an opinion.</strong> The exercises show what a
 measure does to a virus. If it&#39;s worth what it costs is a question for a
 discussion, and the pages keep the two apart.</p>
-<p><strong>The data are real.</strong> The deaths of 1854, the hospitals
-of 2026 and the patients of 2020 are in the download, and they don&#39;t
-change: everybody gets the same answers, also next year. <a href="https://github.com/jquanta/jquanta-health#real-data">The table on
+<p><strong>The data are real.</strong> The deaths of 1854, the measles
+since 1940, the hospitals of 2026 and the patients of 2020 are in the
+download, and they don&#39;t change: everybody gets the same answers, also
+next year. <a href="https://github.com/jquanta/jquanta-health#real-data">The table on
 GitHub</a> shows who made them, and what you may do with them. Only the
 streets under the maps need internet.</p>
 <h2 id="what-it-builds-on">What it builds on</h2>
@@ -157,8 +161,8 @@ practice it.</p>
 <td><a href="https://jquanta.dev/biology/">Biology</a></td>
 <td>Bacteria and viruses, growth, natural selection. Start with <a href="https://jquanta.dev/biology/docs/a_billion_bacteria.html">A
 billion bacteria</a></td>
-<td>How does measles go through a school?, How do bacteria beat an
-antibiotic?</td>
+<td>How does measles go through a school?, Did the vaccine stop the
+measles?, How do bacteria beat an antibiotic?</td>
 </tr>
 <tr>
 <td><a href="https://jquanta.dev/geography/">Geography</a></td>
@@ -170,7 +174,7 @@ care, the epidemic on the map</td>
 <tr>
 <td><a href="https://jquanta.dev/maths/">Maths</a></td>
 <td>Percentages, chance, averages, half and half again</td>
-<td>All eight exercises</td>
+<td>All nine exercises</td>
 </tr>
 <tr>
 <td><a href="https://jquanta.dev/physics/">Physics</a></td>
@@ -207,7 +211,14 @@ made these people ill?</a></td>
 <tr>
 <td>Vaccination and herd immunity</td>
 <td><a href="../exercises/docs/level-2/1_measles_at_school/measles_at_school.html">How
-does measles go through a school?</a></td>
+does measles go through a school?</a>, <a href="../exercises/docs/level-2/5_did_the_vaccine_stop_measles/did_the_vaccine_stop_measles.html">Did
+the vaccine stop the measles?</a></td>
+<td><code>MeaslesYear</code></td>
+</tr>
+<tr>
+<td>Can you trust these numbers?</td>
+<td><a href="../exercises/docs/level-2/5_did_the_vaccine_stop_measles/did_the_vaccine_stop_measles.html">Did
+the vaccine stop the measles?</a></td>
 <td></td>
 </tr>
 <tr>
@@ -323,6 +334,13 @@ How far is the nearest intensive care?</a></td>
 <td>A <code>Map</code>, streams or loops, sorting</td>
 <td>Step 3</td>
 </tr>
+<tr>
+<td><a href="../exercises/docs/level-2/5_did_the_vaccine_stop_measles/did_the_vaccine_stop_measles.html">5.
+Did the vaccine stop the measles?</a></td>
+<td>Vaccination, cases and deaths, what a report is worth</td>
+<td>Records, loops over a list, a function as a parameter, charts</td>
+<td>Step 4</td>
+</tr>
 </tbody>
 </table>
 <h3 id="level-3-from-about-17-years-old">Level 3: from about 17 years
@@ -360,6 +378,8 @@ simulation with rare events, a chart</td>
 <li>How does measles go through a school? before What does flattening
 the curve change?, and that one before How does an epidemic travel
 across a country?</li>
+<li>How does measles go through a school? before Did the vaccine stop
+the measles?</li>
 <li>Where do you put five ambulance stations? before How far is the
 nearest intensive care?</li>
 <li>A billion bacteria, in JQuanta Biology, before How do bacteria beat
@@ -418,6 +438,13 @@ who is the farthest away</td>
 <td>A map of the school, a stopwatch</td>
 </tr>
 <tr>
+<td>Did the vaccine stop the measles?</td>
+<td>Everybody writes on a card, without a name, how often they had a
+cold last winter, and how often they went to a doctor for it. If you
+only ask the doctors, how many colds do you miss?</td>
+<td>Cards</td>
+</tr>
+<tr>
 <td>How far is the nearest intensive care?</td>
 <td>Measure the way from school to the nearest hospital, on a map with a
 ruler, and then with a route planner. How many times longer is it?</td>
@@ -426,7 +453,8 @@ ruler, and then with a route planner. How many times longer is it?</td>
 </tbody>
 </table>
 <p><strong>Take care:</strong> use food coloring, and never a real
-medicine.</p>
+medicine. Illness is private: with the cards about colds, students may
+also write down a number that they made up.</p>
 <h2 id="questions-to-discuss">Questions to discuss</h2>
 <p><strong>Guess, and then be surprised</strong></p>
 <ul>
@@ -453,6 +481,12 @@ people?</li>
 <li><strong>How does an epidemic travel across a country?, step
 5:</strong> the model is right about the order, and wrong about the
 height. Is it a good model?</li>
+<li><strong>Did the vaccine stop the measles?, step 3:</strong> both
+charts are honest, but they tell different stories. When you see a chart
+in the news, how do you find out what it doesn&#39;t show?</li>
+<li><strong>Did the vaccine stop the measles?, step 6:</strong> a
+government agency publishes numbers that can&#39;t be true. Do you still
+trust the other ones? What would you do if you worked there?</li>
 <li><strong>How does measles go through a school?, step 5:</strong> in
 many countries, fewer than 95% are vaccinated. Why can it take years
 before there is an outbreak?</li>

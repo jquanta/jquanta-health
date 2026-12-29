@@ -1,6 +1,6 @@
 # For teachers: choose a health exercise
 
-**Eight exercises in which students answer a question about illness, hospitals and medicines, with real data and a program of their own. This page helps you choose one, prepare it and discuss it.**
+**Nine exercises in which students answer a question about illness, hospitals and medicines, with real data and a program of their own. This page helps you choose one, prepare it and discuss it.**
 
 **Read first:** [For teachers and parents](https://jquanta.dev/docs/for_teachers.html) has everything that is the same for every subject: how you can help, how to install it, and what the three levels mean.
 
@@ -17,13 +17,13 @@
 
 **It is about groups, not about one patient.** A doctor asks what somebody has. These exercises ask where people fall ill, when, and what you can do for all of them. That is called public health.
 
-**It can come close.** Students may have lost somebody in the COVID-19 epidemic, or take a medicine every day. Tell them before you start what an exercise is about. In Which pump made these people ill?, a baby dies on the page.
+**It can come close.** Students may have lost somebody in the COVID-19 epidemic, or take a medicine every day. Tell them before you start what an exercise is about. In Which pump made these people ill?, a baby dies on the page. Did the vaccine stop the measles? counts people who died of measles. Families think differently about vaccinations: keep to the numbers, and don't ask what a student or their family did.
 
 **It is not advice.** The page about medicines says so at the top. If a student asks about their own medicine, send them to a doctor or a pharmacist.
 
 **A model is not an opinion.** The exercises show what a measure does to a virus. If it's worth what it costs is a question for a discussion, and the pages keep the two apart.
 
-**The data are real.** The deaths of 1854, the hospitals of 2026 and the patients of 2020 are in the download, and they don't change: everybody gets the same answers, also next year. [The table on GitHub](https://github.com/jquanta/jquanta-health#real-data) shows who made them, and what you may do with them. Only the streets under the maps need internet.
+**The data are real.** The deaths of 1854, the measles since 1940, the hospitals of 2026 and the patients of 2020 are in the download, and they don't change: everybody gets the same answers, also next year. [The table on GitHub](https://github.com/jquanta/jquanta-health#real-data) shows who made them, and what you may do with them. Only the streets under the maps need internet.
 
 ## What it builds on
 
@@ -31,9 +31,9 @@ Public health isn't on its own. It takes ideas from several subjects and puts th
 
 | Subject | The ideas that you need | Where |
 |---|---|---|
-| [Biology](https://jquanta.dev/biology/) | Bacteria and viruses, growth, natural selection. Start with [A billion bacteria](https://jquanta.dev/biology/docs/a_billion_bacteria.html) | How does measles go through a school?, How do bacteria beat an antibiotic? |
+| [Biology](https://jquanta.dev/biology/) | Bacteria and viruses, growth, natural selection. Start with [A billion bacteria](https://jquanta.dev/biology/docs/a_billion_bacteria.html) | How does measles go through a school?, Did the vaccine stop the measles?, How do bacteria beat an antibiotic? |
 | [Geography](https://jquanta.dev/geography/) | Maps, where people live, the way around the water. Start with [The long way around Africa](https://jquanta.dev/geography/exercises/docs/level-1/1_around_africa/around_africa.html) | Which pump made these people ill?, the ambulance stations, intensive care, the epidemic on the map |
-| [Maths](https://jquanta.dev/maths/) | Percentages, chance, averages, half and half again | All eight exercises |
+| [Maths](https://jquanta.dev/maths/) | Percentages, chance, averages, half and half again | All nine exercises |
 | [Physics](https://jquanta.dev/physics/) | Speed, and mass | The ambulance stations, intensive care, Why don't you take three pills at once? |
 
 ## What it covers
@@ -44,7 +44,8 @@ The topics below come back in biology, geography and maths. An exercise shows on
 |---|---|---|
 | Finding the source of an illness | [Which pump made these people ill?](../exercises/docs/level-1/1_which_pump/which_pump.md) | `CholeraAddress`, `OutbreakDay` |
 | Clean water | [Which pump made these people ill?](../exercises/docs/level-1/1_which_pump/which_pump.md) |  |
-| Vaccination and herd immunity | [How does measles go through a school?](../exercises/docs/level-2/1_measles_at_school/measles_at_school.md) |  |
+| Vaccination and herd immunity | [How does measles go through a school?](../exercises/docs/level-2/1_measles_at_school/measles_at_school.md), [Did the vaccine stop the measles?](../exercises/docs/level-2/5_did_the_vaccine_stop_measles/did_the_vaccine_stop_measles.md) | `MeaslesYear` |
+| Can you trust these numbers? | [Did the vaccine stop the measles?](../exercises/docs/level-2/5_did_the_vaccine_stop_measles/did_the_vaccine_stop_measles.md) |  |
 | Epidemics, and what stops them | [What does flattening the curve change?](../exercises/docs/level-2/2_flatten_the_curve/flatten_the_curve.md), [How does an epidemic travel across a country?](../exercises/docs/level-3/1_an_epidemic_on_the_map/an_epidemic_on_the_map.md) | `SirState`, `District`, `Admissions` |
 | Medicines in your body | [Why don't you take three pills at once?](../exercises/docs/level-1/2_three_pills_at_once/three_pills_at_once.md) | `Medicine` |
 | Antibiotics and resistance | [How do bacteria beat an antibiotic?](../exercises/docs/level-3/2_bacteria_that_beat_a_drug/bacteria_that_beat_a_drug.md) |  |
@@ -72,6 +73,7 @@ Short on time? After the step in the last column, students have the answer to th
 | [2. What does flattening the curve change?](../exercises/docs/level-2/2_flatten_the_curve/flatten_the_curve.md) | Epidemics, contacts, intensive care | A `record`, a list, a function as a parameter, a chart | Step 3 |
 | [3. Where do you put five ambulance stations?](../exercises/docs/level-2/3_ambulance_stations/ambulance_stations.md) | Where people live, distance to help, water in the way | A method that takes a method, searching for the best, averages | Step 3 |
 | [4. How far is the nearest intensive care?](../exercises/docs/level-2/4_the_nearest_icu/the_nearest_icu.md) | The area of a hospital, and what happens if it's full | A `Map`, streams or loops, sorting | Step 3 |
+| [5. Did the vaccine stop the measles?](../exercises/docs/level-2/5_did_the_vaccine_stop_measles/did_the_vaccine_stop_measles.md) | Vaccination, cases and deaths, what a report is worth | Records, loops over a list, a function as a parameter, charts | Step 4 |
 
 ### Level 3: from about 17 years old
 
@@ -83,6 +85,7 @@ Short on time? After the step in the last column, students have the answer to th
 **Do these first:** it helps to do
 
 - How does measles go through a school? before What does flattening the curve change?, and that one before How does an epidemic travel across a country?
+- How does measles go through a school? before Did the vaccine stop the measles?
 - Where do you put five ambulance stations? before How far is the nearest intensive care?
 - A billion bacteria, in JQuanta Biology, before How do bacteria beat an antibiotic?
 
@@ -96,9 +99,10 @@ Short on time? After the step in the last column, students have the answer to th
 | What does flattening the curve change? | Everybody writes a number on a card. One student is contagious for one round, and draws two numbers: those are contagious in the next round, if they were not before. Count them in each round, and draw the curve. Then do it again, and roll a die for every number: it only counts with 4, 5 or 6 | Cards, a die |
 | How do bacteria beat an antibiotic? | Put 100 light beans and 2 dark ones in a bowl. Each round, take away half of the light ones, and double the dark ones. After how many rounds are most of them dark? | 100 light and 100 dark beans |
 | Where do you put five ambulance stations? | Choose two places in school for the first aid kit. Walk, and measure who is the farthest away | A map of the school, a stopwatch |
+| Did the vaccine stop the measles? | Everybody writes on a card, without a name, how often they had a cold last winter, and how often they went to a doctor for it. If you only ask the doctors, how many colds do you miss? | Cards |
 | How far is the nearest intensive care? | Measure the way from school to the nearest hospital, on a map with a ruler, and then with a route planner. How many times longer is it? | A map, a ruler |
 
-**Take care:** use food coloring, and never a real medicine.
+**Take care:** use food coloring, and never a real medicine. Illness is private: with the cards about colds, students may also write down a number that they made up.
 
 ## Questions to discuss
 
@@ -114,6 +118,8 @@ Short on time? After the step in the last column, students have the answer to th
 - **Which pump made these people ill?, step 6:** almost every book says that the handle of the pump stopped the cholera. What do the numbers say? Why do people still tell it like that?
 - **How does measles go through a school?, step 6:** most of the ill students had been vaccinated. How can you use that to mislead people?
 - **How does an epidemic travel across a country?, step 5:** the model is right about the order, and wrong about the height. Is it a good model?
+- **Did the vaccine stop the measles?, step 3:** both charts are honest, but they tell different stories. When you see a chart in the news, how do you find out what it doesn't show?
+- **Did the vaccine stop the measles?, step 6:** a government agency publishes numbers that can't be true. Do you still trust the other ones? What would you do if you worked there?
 - **How does measles go through a school?, step 5:** in many countries, fewer than 95% are vaccinated. Why can it take years before there is an outbreak?
 
 **What would you choose?**
