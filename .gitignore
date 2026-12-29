@@ -1,0 +1,20 @@
+target/
+
+# IntelliJ, Eclipse and VS Code
+.idea/
+*.iml
+.project
+.classpath
+.settings/
+.vscode/
+
+# macOS and draw.io
+.DS_Store
+.$*.bkp
+
+# Your own secrets, such as a Mapbox token
+.env
+
+# What the programs in tools downloaded
+tools/.cache
+__pycache__/

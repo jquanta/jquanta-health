@@ -1,0 +1,78 @@
+# The hospitals with an emergency department that is open day and night, in 2026. From RIVM: see SOURCE.md.
+# latitude, longitude, name. The place is the middle of the area with the same four digits in its postcode.
+51.4923, 3.8955, Admiraal De Ruyter Ziekenhuis Goes
+51.7865, 4.6792, Albert Schweitzer Ziekenhuis Dordrecht
+52.1656, 4.5338, Alrijne Ziekenhuis Leiderdorp
+51.5786, 4.7847, Amphia Ziekenhuis Breda
+52.2972, 4.9547, Amsterdam UMC AMC
+51.4185, 5.5595, Anna Ziekenhuis Geldrop
+53.0326, 5.6504, Antonius Ziekenhuis Sneek
+51.6530, 5.6190, Bernhoven Ziekenhuis Uden
+52.4075, 4.9169, BovenIJ Ziekenhuis Amsterdam
+51.4853, 4.3051, Bravis Ziekenhuis Bergen op Zoom
+51.5166, 4.4367, Bravis Ziekenhuis Roosendaal
+51.8256, 5.8356, Canisius-Wilhelmina Ziekenhuis Nijmegen
+51.4595, 5.4781, Catharina Ziekenhuis Eindhoven
+52.2582, 6.1735, Deventer Ziekenhuis Deventer
+52.0798, 5.1321, Diakonessenhuis Utrecht
+52.6487, 5.0642, Dijklander Ziekenhuis Hoorn
+52.5029, 4.9528, Dijklander Ziekenhuis Purmerend
+51.5411, 5.0932, ETZ Elisabeth Tilburg
+51.4770, 5.6417, Elkerliek Ziekenhuis Helmond
+51.9126, 4.4670, Erasmus Medisch Centrum Rotterdam
+52.3712, 5.2178, Flevoziekenhuis Almere
+51.9466, 4.4498, Franciscus Gasthuis Rotterdam
+52.9650, 5.9183, Frisius MC Heerenveen
+53.1921, 5.8072, Frisius MC Leeuwarden
+52.1884, 5.9577, Gelre Ziekenhuizen Apeldoorn
+52.0235, 4.6945, Groene Hart Ziekenhuis Gouda
+52.0736, 4.3060, HMC Westeinde Den Haag
+52.0491, 4.2725, HagaZiekenhuis Leyweg Den Haag
+52.0735, 4.4983, HagaZiekenhuis Zoetermeer
+51.7673, 4.0901, Het Van Weel-Bethesda Ziekenhuis Dirksland
+51.9351, 4.5684, IJsselland Ziekenhuis Capelle aan den IJssel
+51.8881, 4.4825, Ikazia Ziekenhuis Rotterdam
+52.6961, 6.2180, Isala Meppel
+52.5089, 6.1231, Isala Zwolle
+51.6909, 5.2831, Jeroen Bosch Ziekenhuis 's-Hertogenbosch
+51.1882, 6.0087, Laurentius Ziekenhuis Roermond
+52.1686, 4.4710, Leids Universitair Medisch Centrum Leiden
+51.8811, 4.5466, Maasstad Ziekenhuis Rotterdam
+50.8313, 5.7085, Maastricht UMC+
+51.6727, 5.9345, Maasziekenhuis Pantein Beugen
+53.1925, 6.5550, Martini Ziekenhuis Groningen
+52.1698, 5.3874, Meander Medisch Centrum Amersfoort
+52.2138, 6.8975, Medisch Spectrum Twente Enschede
+51.4043, 5.3986, Máxima Medisch Centrum Veldhoven
+53.1087, 6.1162, Nij Smellinghe Drachten
+52.6322, 4.7370, Noordwest Ziekenhuisgroep Alkmaar
+52.9570, 4.7544, Noordwest Ziekenhuisgroep Den Helder
+52.3555, 4.9135, OLVG Oost Amsterdam
+52.3736, 4.8396, OLVG West Amsterdam
+53.1737, 6.9737, Ommelander Ziekenhuis Scheemda
+51.8212, 5.8672, Radboudumc Nijmegen
+51.9927, 4.3418, Reinier de Graaf Gasthuis Delft
+52.0042, 5.9070, Rijnstate Ziekenhuis Arnhem
+51.8369, 4.9557, Rivas Beatrixziekenhuis Gorinchem
+52.4825, 4.6511, Rode Kruis Ziekenhuis Beverwijk
+52.5770, 6.6255, Saxenburgh Medisch Centrum Hardenberg
+51.9766, 6.2919, Slingeland Ziekenhuis Doetinchem
+52.3653, 4.6568, Spaarne Gasthuis Haarlem Zuid
+52.3119, 4.6469, Spaarne Gasthuis Hoofddorp
+52.0233, 5.0740, St. Antonius Ziekenhuis Nieuwegein
+52.1029, 5.0463, St. Antonius Ziekenhuis Utrecht
+51.2540, 5.7067, St. Jans Gasthuis Weert
+51.9713, 6.7230, Streekziekenhuis Koningin Beatrix Winterswijk
+52.2171, 5.1956, Tergooi MC Hilversum
+52.7809, 6.9293, Treant Scheper Emmen
+53.2254, 6.5813, Universitair Medisch Centrum Groningen
+52.0846, 5.1650, Universitair Medisch Centrum Utrecht
+51.3609, 6.1658, VieCuri Medisch Centrum Venlo
+52.9939, 6.5625, Wilhelmina Ziekenhuis Assen
+52.4462, 4.8265, Zaans Medisch Centrum Zaandam
+52.0226, 5.6376, Ziekenhuis Gelderse Vallei Ede
+51.8946, 5.4218, Ziekenhuis Rivierenland Tiel
+52.3380, 5.6100, Ziekenhuis St. Jansdal Harderwijk
+52.3341, 6.6413, Ziekenhuisgroep Twente Almelo
+51.3150, 3.8557, ZorgSaam De Honte Terneuzen
+50.8720, 5.9626, Zuyderland Medisch Centrum Heerlen

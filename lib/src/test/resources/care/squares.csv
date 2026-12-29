@@ -1,0 +1,8 @@
+# Two islands. The first one is an L of five squares. The second one is one square
+100000, 400000, 10
+100500, 400000, 0
+101000, 400000, 20
+100000, 400500, 0
+100000, 401000, 30
+
+105000, 400000, 40

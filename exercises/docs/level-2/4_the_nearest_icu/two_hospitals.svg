@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#222" role="img" aria-label="Hospital A is close to your home, but on the other side of the water, without a bridge. Hospital B is farther away on your own side">
+<rect width="800" height="420" rx="12" fill="#f4f7fb"/>
+<text x="400" y="46" font-size="24" font-weight="bold" text-anchor="middle">Which hospital is the nearest?</text>
+<path d="M0 200C160 190 260 230 400 212S640 190 800 214V262C640 240 540 262 400 262S160 240 0 252Z" fill="#7fb2dc"/><text x="118" y="230" fill="#123f70" font-weight="bold" text-anchor="middle">water</text>
+<g transform="translate(560 70)"><rect width="120" height="82" fill="#fff" stroke="#1f5fa8" stroke-width="3"/><path d="M52 14h16v14h14v16H68v14H52V44H38V28h14Z" fill="#c8452f"/><rect x="50" y="62" width="20" height="20" fill="#1f5fa8"/></g><text x="620" y="176" text-anchor="middle" font-weight="bold">Hospital A</text>
+<g transform="translate(60 300)"><rect width="120" height="72" fill="#fff" stroke="#1f5fa8" stroke-width="3"/><path d="M52 9h16v14h14v16H68v14H52V39H38V23h14Z" fill="#c8452f"/><rect x="50" y="55" width="20" height="17" fill="#1f5fa8"/></g><text x="120" y="396" text-anchor="middle" font-weight="bold">Hospital B</text>
+<path d="M592 338v-32h56v32Z" fill="#ffe3b8" stroke="#8a4b38" stroke-width="3"/><path d="M582 308l38 -28 38 28Z" fill="#8a4b38"/><text x="620" y="364" text-anchor="middle" font-weight="bold">Your home</text>
+<path d="M620 272V184" stroke="#c8452f" stroke-width="4" stroke-dasharray="4 8" stroke-linecap="round"/><text x="604" y="238" text-anchor="end" fill="#7a2415" font-weight="bold">close, but no bridge</text>
+<path d="M572 330H196" stroke="#2f8f4e" stroke-width="6" stroke-linecap="round"/><path d="M208 318L190 330L208 342" fill="none" stroke="#2f8f4e" stroke-width="6" stroke-linejoin="round"/><text x="384" y="316" text-anchor="middle" fill="#2a7a43" font-weight="bold">farther, but you can drive</text>
+</svg>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>dev.jquanta</groupId>
+        <artifactId>jquanta-health-parent</artifactId>
+        <version>0.1.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>jquanta-health-exercises</artifactId>
+    <name>JQuanta Health - exercises</name>
+    <description>Exercises to discover public health and programming, with real data.</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>dev.jquanta</groupId>
+            <artifactId>jquanta-health</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.djunits</groupId>
+            <artifactId>djunits</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>dev.jquanta</groupId>
+            <artifactId>jquanta-common</artifactId>
+        </dependency>
+    </dependencies>
+</project>

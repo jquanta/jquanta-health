@@ -1,0 +1,134 @@
+# The villages and towns of Zeeland, from OpenStreetMap on 26 December 2026: see SOURCE.md. On every line the latitude,
+# the longitude and the name.
+51.4591, 3.9023, 's-Gravenpolder
+51.4709, 3.8807, 's-Heer Abtskerke
+51.4920, 3.8234, 's-Heer Arendskerke
+51.5017, 3.8623, 's-Heer Hendrikskinderen
+51.4536, 3.7690, 's-Heerenhoek
+51.5465, 3.5103, Aagtekerke
+51.2737, 3.4497, Aardenburg
+51.6384, 4.1290, Anna Jacobapolder
+51.5000, 3.6762, Arnemuiden
+51.2674, 3.9072, Axel
+51.4084, 3.8852, Baarland
+51.3292, 3.6881, Biervliet
+51.4754, 3.9599, Biezelinge
+51.4993, 3.5259, Biggekerke
+51.4255, 3.7379, Borssele
+51.3958, 3.5552, Breskens
+51.7256, 3.9125, Brouwershaven
+51.6623, 4.0959, Bruinisse
+51.6908, 3.7326, Burgh
+51.3685, 3.4090, Cadzand
+51.3772, 3.3884, Cadzand-Bad
+51.2688, 4.0893, Clinge
+51.5999, 3.8474, Colijnsplaat
+51.5632, 3.4967, Domburg
+51.6895, 3.9834, Dreischor
+51.4179, 3.8031, Driewegen
+51.3435, 3.6580, Driewegen
+51.2470, 3.4434, Eede
+51.7299, 3.8160, Ellemeet
+51.3896, 3.8161, Ellewoutsdijk
+51.5443, 3.6241, Gapinge
+51.5654, 3.7702, Geersdijk
+51.5031, 3.8898, Goes
+51.3307, 4.1041, Graauw
+51.5342, 3.5613, Grijpskerke
+51.3793, 3.5067, Groede
+51.6975, 3.7434, Haamstede
+51.4491, 4.0037, Hansweert
+51.2492, 4.0235, Heikant
+51.4724, 3.8169, Heinkenszand
+51.3440, 3.9929, Hengstdijk
+51.4249, 3.9143, Hoedekenskerke
+51.3094, 3.7790, Hoek
+51.3692, 3.6611, Hoofdplaat
+51.2823, 4.0532, Hulst
+51.3222, 3.6163, IJzendijke
+51.5680, 3.7017, Kamperland
+51.4880, 3.9606, Kapelle
+51.2526, 4.0657, Kapellebrug
+51.5676, 3.8857, Kats
+51.5237, 3.9442, Kattendijke
+51.6864, 3.8995, Kerkwerve
+51.4985, 3.9131, Kloetinge
+51.3675, 4.0105, Kloosterzande
+51.2290, 3.9702, Koewacht
+51.5562, 3.8019, Kortgene
+51.4822, 3.5543, Koudekerke
+51.4306, 4.1116, Krabbendijke
+51.4488, 4.0341, Kruiningen
+51.3423, 4.0338, Kuitaart
+51.4326, 3.8777, Kwadendamme
+51.3433, 4.0556, Lamswaarde
+51.4963, 3.7493, Lewedorp
+51.5143, 3.5104, Meliskerke
+51.4997, 3.6137, Middelburg
+51.2932, 4.1623, Nieuw Namen
+51.4820, 3.6569, Nieuw- en Sint Joosland
+51.4709, 3.7398, Nieuwdorp
+51.6492, 4.0007, Nieuwerkerk
+51.3722, 3.4723, Nieuwvliet
+51.4572, 3.8538, Nisse
+51.6936, 3.9386, Noordgouwe
+51.7186, 3.7930, Noordwelle
+51.4646, 3.6042, Oost-Souburg
+51.3272, 3.4896, Oostburg
+51.4435, 4.0792, Oostdijk
+51.6492, 4.0345, Oosterland
+51.5655, 3.5509, Oostkapelle
+51.3884, 3.9779, Ossenisse
+51.5327, 3.8009, Oud-Sabbinge
+51.5702, 4.1990, Oud-Vossemeer
+51.4083, 3.8532, Oudelande
+51.6253, 3.9837, Ouwerkerk
+51.4285, 3.8224, Ovezande
+51.2812, 3.7580, Philippine
+51.5449, 4.1439, Poortvliet
+51.7312, 3.7720, Renesse
+51.3482, 3.3856, Retranchement
+51.4165, 4.1812, Rilland
+51.4515, 3.6261, Ritthem
+51.2278, 3.7999, Sas van Gent
+51.7380, 3.8404, Scharendijke
+51.5466, 4.1066, Scherpenisse
+51.3536, 3.5560, Schoondijke
+51.4628, 3.9995, Schore
+51.5499, 3.5959, Serooskerke
+51.7021, 3.8151, Serooskerke
+51.2620, 4.0520, Sint Jansteen
+51.2728, 3.4948, Sint Kruis
+51.5274, 3.6040, Sint Laurens
+51.6169, 4.1664, Sint Philipsland
+51.6004, 4.1023, Sint-Annaland
+51.5488, 4.0783, Sint-Maartensdijk
+51.6763, 4.0319, Sirjansland
+51.3084, 3.3874, Sluis
+51.2780, 3.8351, Sluiskil
+51.2982, 3.8784, Spui
+51.5860, 4.0126, Stavenisse
+51.3161, 4.0362, Terhole
+51.3255, 3.8403, Terneuzen
+51.5354, 4.2233, Tholen
+51.5475, 3.6661, Veere
+51.4481, 3.5698, Vlissingen
+51.3249, 3.9723, Vogelwaarde
+51.5766, 3.6166, Vrouwenpolder
+51.4197, 4.0690, Waarde
+51.3824, 4.0275, Walsoorden
+51.3179, 3.5555, Waterlandkerkje
+51.5184, 3.9951, Wemeldinge
+51.2302, 3.8239, Westdorpe
+51.5293, 3.4408, Westkapelle
+51.5302, 3.8973, Wilhelminadorp
+51.5857, 3.7468, Wissenkerke
+51.5311, 3.8217, Wolphaartsdijk
+51.4936, 4.0453, Yerseke
+51.3121, 3.9133, Zaamslag
+51.5401, 3.6576, Zanddijk
+51.6498, 3.9208, Zierikzee
+51.7129, 3.9517, Zonnemaire
+51.5018, 3.4872, Zoutelande
+51.2352, 3.9043, Zuiddorpe
+51.3413, 3.4506, Zuidzande
