@@ -10,10 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Exercise: why don't you take three pills at once?
- *
- * The assignment is in exercises/docs/level-1/2_three_pills_at_once. Every method below
- * that says TODO is yours to finish.
+ * Solution of the exercise in exercises/docs/level-1/2_three_pills_at_once.
  */
 public class ThreePillsAtOnce {
 
@@ -23,27 +20,79 @@ public class ThreePillsAtOnce {
     static final Duration MINUTE = new Duration(1, Duration.Unit.min);
 
     public static void main(String[] args) {
-        // Your program starts here
+        // Step 1
+        Medicine pill = Medicine.AMOXICILLIN;
+        for (int hour = 0; hour <= 8; hour++) {
+            System.out.printf("After %d hours: %.1f mg%n", hour, mg(left(pill, pill.dose(), hours(hour))));
+        }
+
+        // Step 2
+        chart("Three pills a day, or all at once", 48, new Plan("Every 8 hours", pill, everyHours(8, 6)),
+                new Plan("Three at once", pill, atOnce())).show();
+
+        // Step 3
+        System.out.println("One pill works for " + shown(workingTime(pill, pill.dose())));
+        System.out.println("Two at once: " + shown(workingTime(pill, pill.dose().scaleBy(2))));
+        System.out.println("Three at once: " + shown(workingTime(pill, pill.dose().scaleBy(3))));
+        System.out.println("Eight at once: " + shown(workingTime(pill, pill.dose().scaleBy(8))));
+
+        // Step 4
+        System.out.printf("Every 8 hours: %.0f%% of the day. Three at once: %.0f%%%n",
+                100 * workingPart(pill, everyHours(8, 21), 168).value(), 100 * workingPart(pill, atOnce(), 48).value());
+
+        // Step 5
+        Medicine slow = Medicine.AZITHROMYCIN;
+        chart("One pill a day, for three days", 336, new Plan("Azithromycin", slow, everyHours(24, 3))).show();
+        for (int day = 0; day <= 14; day++) {
+            System.out.printf("Azithromycin after %d days: %.0f mg%n", day, mg(inBody(slow, everyHours(24, 3), hours(24 * day))));
+        }
+
+        // Step 6
+        List<Duration> eight = List.of(hours(0), hours(8), hours(24));
+        System.out.printf("Amoxicillin at 17 hours: %.0f mg, and %.1f mg if you forget the third pill%n",
+                mg(inBody(pill, everyHours(8, 3), hours(17))), mg(inBody(pill, eight, hours(17))));
+        System.out.printf("The first day: %.0f%% and %.0f%%%n", 100 * workingPart(pill, everyHours(8, 3), 24).value(),
+                100 * workingPart(pill, eight, 24).value());
+        System.out.printf("Azithromycin at 25 hours: %.0f mg, and %.0f mg if you forget the second pill%n",
+                mg(inBody(slow, everyHours(24, 3), hours(25))), mg(inBody(slow, List.of(hours(0), hours(48)), hours(25))));
     }
 
     /** Step 1: how much of an amount is left after some time. */
     static Mass left(Medicine medicine, Mass start, Duration time) {
-        return null; // TODO
+        double halvings = time.divide(medicine.halfLife()).si;
+        return start.scaleBy(Math.pow(0.5, halvings));
     }
 
     /** Step 2: everything in your body at one moment, from all pills that you have taken by then. */
     static Mass inBody(Medicine medicine, List<Duration> pills, Duration now) {
-        return null; // TODO
+        Mass sum = Mass.ZERO;
+        for (Duration pill : pills) {
+            if (pill.le(now)) {
+                sum = sum.add(left(medicine, medicine.dose(), now.subtract(pill)));
+            }
+        }
+        return sum;
     }
 
     /** Step 3: how long it takes until there is not enough left. Look once in every minute. */
     static Duration workingTime(Medicine medicine, Mass start) {
-        return null; // TODO
+        Duration time = Duration.ZERO;
+        while (left(medicine, start, time).ge(ENOUGH)) {
+            time = time.add(MINUTE);
+        }
+        return time;
     }
 
     /** Step 4: in which part of the first hours there is enough. */
     static Probability workingPart(Medicine medicine, List<Duration> pills, int hours) {
-        return null; // TODO
+        int enough = 0;
+        int minutes = hours * 60;
+        for (int minute = 0; minute < minutes; minute++) {
+            if (inBody(medicine, pills, MINUTE.scaleBy(minute)).ge(ENOUGH)) {
+                enough++;
+            }
+        }
+        return new Probability((double) enough / minutes);
     }
 
     /** The moments of the pills, if you take one in every so many hours. */

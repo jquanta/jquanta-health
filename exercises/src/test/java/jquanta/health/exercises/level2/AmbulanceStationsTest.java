@@ -3,7 +3,6 @@ package jquanta.health.exercises.level2;
 import jquanta.health.care.PopulationCell;
 import jquanta.health.care.ServicePoint;
 import org.djunits.quantity.*;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -13,13 +12,12 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 /**
- * Checks your methods in AmbulanceStations. The tests are switched off: remove the line with @Disabled to switch one on.
+ * Checks your methods in AmbulanceStations. On this branch, the tests are all switched on.
  */
 public class AmbulanceStationsTest {
 
     private static final List<ServicePoint> FIVE = villages("Middelburg", "Goes", "Terneuzen", "Zierikzee", "Oostburg");
 
-    @Disabled("Step 2: remove this line")
     @Test
     public void testDriveTime() {
         Duration time = driveTime(new Length(30, Length.Unit.km));
@@ -29,7 +27,6 @@ public class AmbulanceStationsTest {
         assertEquals(30, time.getInUnit(Duration.Unit.min), 0.01);
     }
 
-    @Disabled("Step 2: remove this line")
     @Test
     public void testNearest() {
         ServicePoint station = nearest(FIVE, home("Kapelle"));
@@ -39,7 +36,6 @@ public class AmbulanceStationsTest {
         assertEquals("Oostburg", nearest(FIVE, home("Sluis")).name());
     }
 
-    @Disabled("Step 2: remove this line")
     @Test
     public void testTimeTo() {
         Duration time = timeTo(FIVE, home("Kapelle"));
@@ -48,7 +44,6 @@ public class AmbulanceStationsTest {
         assertEquals(driveTime(distance(FIVE.get(1), home("Kapelle"))).si, time.si, 0.01);
     }
 
-    @Disabled("Step 2: remove this line")
     @Test
     public void testPeopleInTime() {
         List<ServicePoint> goes = villages("Goes");
@@ -63,7 +58,6 @@ public class AmbulanceStationsTest {
         assertEquals(people, peopleInTime(goes));
     }
 
-    @Disabled("Step 3: remove this line")
     @Test
     public void testDistanceOverLand() {
         Length distance = distance(villages("Vlissingen").getFirst(), home("Breskens"));
@@ -72,7 +66,6 @@ public class AmbulanceStationsTest {
         assertEquals(43.7, distance.getInUnit(Length.Unit.km), 0.1);
     }
 
-    @Disabled("Step 4: remove this line")
     @Test
     public void testPeopleOf() {
         assertEquals(22_510, peopleOf(FIVE.getLast(), FIVE));
@@ -84,7 +77,6 @@ public class AmbulanceStationsTest {
         assertEquals(ZEELAND.people(), all);
     }
 
-    @Disabled("Step 5: remove this line")
     @Test
     public void testBestNext() {
         ServicePoint first = bestNext(List.of(), AmbulanceStations::peopleInTime);
@@ -93,7 +85,6 @@ public class AmbulanceStationsTest {
         assertEquals("Arnemuiden", first.name());
     }
 
-    @Disabled("Step 5: remove this line")
     @Test
     public void testGreedy() {
         List<ServicePoint> stations = greedy(3, AmbulanceStations::peopleInTime);
@@ -102,7 +93,6 @@ public class AmbulanceStationsTest {
         assertEquals(List.of("Arnemuiden", "Schore", "Zaamslag"), stations.stream().map(ServicePoint::name).toList());
     }
 
-    @Disabled("Step 6: remove this line")
     @Test
     public void testAverageTime() {
         Duration average = averageTime(FIVE);
@@ -112,7 +102,6 @@ public class AmbulanceStationsTest {
         assertEquals(7.8, average.getInUnit(Duration.Unit.min), 0.05);
     }
 
-    @Disabled("Step 6: remove this line")
     @Test
     public void testLongestTime() {
         Duration longest = longestTime(FIVE);

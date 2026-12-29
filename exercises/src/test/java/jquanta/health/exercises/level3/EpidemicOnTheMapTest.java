@@ -1,7 +1,6 @@
 package jquanta.health.exercises.level3;
 
 import jquanta.health.epidemics.SirState;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 import java.util.Arrays;
@@ -11,11 +10,10 @@ import static jquanta.health.exercises.level3.EpidemicOnTheMap.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Checks your methods in EpidemicOnTheMap. The tests are switched off: remove the line with @Disabled to switch one on.
+ * Checks your methods in EpidemicOnTheMap.
  */
 public class EpidemicOnTheMapTest {
 
-    @Disabled("Step 1: remove this line")
     @Test
     public void testVisits() {
         int home = index(TILBURG);
@@ -27,7 +25,6 @@ public class EpidemicOnTheMapTest {
         assertTrue(visits[index(TOWNS.get("Eindhoven"))] > visits[index(TOWNS.get("Groningen"))], "Groningen is much farther");
     }
 
-    @Disabled("Step 2: remove this line")
     @Test
     public void testContagiousPart() {
         SirState[] day = new SirState[DISTRICTS.size()];
@@ -40,7 +37,6 @@ public class EpidemicOnTheMapTest {
         }
     }
 
-    @Disabled("Step 2: remove this line")
     @Test
     public void testNext() {
         SirState[] today = new SirState[DISTRICTS.size()];
@@ -59,7 +55,6 @@ public class EpidemicOnTheMapTest {
         assertEquals(1000 * (1 + 1.4 / 6.5), sum, 3, "Contagious people in the whole country");
     }
 
-    @Disabled("Step 2: remove this line")
     @Test
     public void testEpidemic() {
         List<SirState[]> days = EpidemicOnTheMap.epidemic(day -> Rules.NORMAL);
@@ -68,7 +63,6 @@ public class EpidemicOnTheMapTest {
         assertEquals(FIRST_CONTAGIOUS, contagious(days.getFirst()), 1e-9);
     }
 
-    @Disabled("Step 3: remove this line")
     @Test
     public void testArrival() {
         SirState[] calm = new SirState[DISTRICTS.size()];
@@ -79,7 +73,6 @@ public class EpidemicOnTheMapTest {
         assertEquals(-1, EpidemicOnTheMap.arrival(List.of(calm, calm), TILBURG));
     }
 
-    @Disabled("Step 3: remove this line")
     @Test
     public void testBusiestDay() {
         SirState[] calm = {SirState.start(1000, 1)};

@@ -11,10 +11,13 @@ import jquanta.health.epidemics.Admissions;
 import jquanta.health.epidemics.District;
 import jquanta.health.epidemics.SirState;
 import org.djunits.quantity.Duration;
+import org.djunits.quantity.Length;
 
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -23,10 +26,7 @@ import java.util.function.IntFunction;
 import java.util.stream.IntStream;
 
 /**
- * Exercise: how does an epidemic travel across a country?
- *
- * The assignment is in exercises/docs/level-3/1_an_epidemic_on_the_map. Every method below
- * that says TODO is yours to finish.
+ * Solution of the exercise in exercises/docs/level-3/1_an_epidemic_on_the_map.
  */
 public class EpidemicOnTheMap {
 
@@ -53,12 +53,59 @@ public class EpidemicOnTheMap {
     }
 
     public static void main(String[] args) {
-        // Your program starts here
+        // Step 1
+        double[] visits = visits(index(TILBURG));
+        List<Integer> most = byVisits(visits);
+        for (int i : most.subList(0, 3)) {
+            System.out.printf("From Tilburg to %s, %d people: %.1f%%%n", DISTRICTS.get(i).center(), DISTRICTS.get(i).people(), 100 * visits[i]);
+        }
+        for (Map.Entry<String, GeoPlace> town : TOWNS.entrySet()) {
+            System.out.printf("From Tilburg to %s: %.2f%%%n", town.getKey(), 100 * visits[index(town.getValue())]);
+        }
+
+        // Step 2 and 3
+        List<SirState[]> normal = epidemic(day -> Rules.NORMAL);
+        print("Nobody does anything", normal);
+        spreadMap("An epidemic from Tilburg", normal).show();
+        townChart(normal).show();
+
+        // Step 4
+        Map<String, IntFunction<Rules>> plans = plans();
+        SimpleChart chart = new SimpleChart("Close the roads, or meet fewer people?");
+        chart.setXAxis("Time (days)");
+        chart.setYAxis("Contagious (% of all people)");
+        plans.forEach((name, rules) -> {
+            List<SirState[]> days = epidemic(rules);
+            print(name, days);
+            for (int day = 0; day <= 200; day++) {
+                chart.addPoint(name, day, 100 * contagious(days.get(day)) / PEOPLE);
+            }
+        });
+        chart.show();
+        print("99% less travel from day 1", epidemic(day -> new Rules(1, AWAY / 100)));
+
+        // Step 5
+        Map<String, LocalDate> reached = reached(5);
+        reached.entrySet().stream().sorted(Map.Entry.comparingByValue())
+                .forEach(entry -> System.out.println(entry.getKey() + ": " + entry.getValue()));
+        ADMISSIONS.stream().filter(row -> row.day().equals(LocalDate.of(2020, 4, 9)))
+                .sorted(Comparator.comparingDouble(Admissions::per100000).reversed())
+                .forEach(row -> System.out.printf("%s: %.0f for every 100,000%n", row.province(), row.per100000()));
+        System.out.println("The model, in the same order of towns: " + reachedInModel(normal));
+        provinceChart().show();
     }
 
     /** Step 1: for the people of one square, which part of their contacts outside it is in every other square. */
     static double[] visits(int home) {
-        return null; // TODO
+        double[] pull = new double[DISTRICTS.size()];
+        for (int i = 0; i < pull.length; i++) {
+            if (i != home) {
+                double km = DISTRICTS.get(home).center().distanceTo(DISTRICTS.get(i).center()).getInUnit(Length.Unit.km);
+                pull[i] = DISTRICTS.get(i).people() / (km * km);
+            }
+        }
+        double sum = Arrays.stream(pull).sum();
+        return Arrays.stream(pull).map(one -> one / sum).toArray();
     }
 
     /** Step 1 for every square. We calculate this only once, because it never changes. */
@@ -67,17 +114,51 @@ public class EpidemicOnTheMap {
 
     /** Step 2: which part of the people that you meet in every square is contagious: residents and visitors together. */
     static double[] contagiousPart(SirState[] today, double away) {
-        return null; // TODO
+        double[] contagious = new double[today.length];
+        double[] people = new double[today.length];
+        for (int from = 0; from < today.length; from++) {
+            for (int to = 0; to < today.length; to++) {
+                double part = from == to ? 1 - away : away * VISITS[from][to];
+                contagious[to] += part * today[from].contagious();
+                people[to] += part * today[from].people();
+            }
+        }
+        double[] result = new double[today.length];
+        for (int i = 0; i < result.length; i++) {
+            result[i] = contagious[i] / people[i];
+        }
+        return result;
     }
 
     /** Step 2: one day later, in every square. */
     static SirState[] next(SirState[] today, Rules rules) {
-        return null; // TODO
+        double[] part = contagiousPart(today, rules.away());
+        double risk = INFECTS * rules.contacts() * DAY.divide(CONTAGIOUS).si;
+        SirState[] tomorrow = new SirState[today.length];
+        for (int home = 0; home < today.length; home++) {
+            double met = (1 - rules.away()) * part[home];
+            for (int to = 0; to < today.length; to++) {
+                met += rules.away() * VISITS[home][to] * part[to];
+            }
+            tomorrow[home] = today[home].next(risk * met, CONTAGIOUS);
+        }
+        return tomorrow;
     }
 
     /** Step 2: every day of the epidemic. The rules can be different on every day. */
     static List<SirState[]> epidemic(IntFunction<Rules> rules) {
-        return null; // TODO
+        SirState[] today = new SirState[DISTRICTS.size()];
+        for (int i = 0; i < today.length; i++) {
+            today[i] = SirState.start(DISTRICTS.get(i).people(), 0);
+        }
+        int start = index(TILBURG);
+        today[start] = SirState.start(DISTRICTS.get(start).people(), FIRST_CONTAGIOUS);
+        List<SirState[]> days = new ArrayList<>();
+        for (int day = 0; day <= DAYS; day++) {
+            days.add(today);
+            today = next(today, rules.apply(day));
+        }
+        return days;
     }
 
     /** Step 4: from day 30 on, people do something. */
@@ -93,12 +174,24 @@ public class EpidemicOnTheMap {
 
     /** Step 3: the first day on which one in 1000 people there is contagious. -1 if it never happens. */
     static int arrival(List<SirState[]> days, GeoPlace place) {
-        return 0; // TODO
+        int square = index(place);
+        for (int day = 0; day < days.size(); day++) {
+            if (days.get(day)[square].contagiousPart() >= 0.001) {
+                return day;
+            }
+        }
+        return -1;
     }
 
     /** Step 3: the day with the most contagious people. */
     static int busiestDay(List<SirState[]> days) {
-        return 0; // TODO
+        int best = 0;
+        for (int day = 1; day < days.size(); day++) {
+            if (contagious(days.get(day)) > contagious(days.get(best))) {
+                best = day;
+            }
+        }
+        return best;
     }
 
     static double contagious(SirState[] day) {
@@ -124,13 +217,24 @@ public class EpidemicOnTheMap {
 
     /** Step 5: for every province, the first day with at least this many patients for every 100,000 people. */
     static Map<String, LocalDate> reached(double per100000) {
-        return null; // TODO
+        Map<String, LocalDate> first = new LinkedHashMap<>();
+        for (Admissions row : ADMISSIONS) {
+            if (row.per100000() >= per100000) {
+                first.merge(row.province(), row.day(), (one, other) -> one.isBefore(other) ? one : other);
+            }
+        }
+        return first;
     }
 
     private static Map<String, Integer> reachedInModel(List<SirState[]> days) {
         Map<String, Integer> result = new LinkedHashMap<>();
         TOWNS.forEach((name, place) -> result.put(name, arrival(days, place)));
         return result;
+    }
+
+    private static List<Integer> byVisits(double[] visits) {
+        return IntStream.range(0, visits.length).boxed()
+                .sorted(Comparator.comparingDouble((Integer i) -> -visits[i])).toList();
     }
 
     private static Map<String, GeoPlace> towns() {

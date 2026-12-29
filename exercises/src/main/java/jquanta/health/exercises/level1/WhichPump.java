@@ -16,10 +16,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Exercise: which pump made these people ill?
- *
- * The assignment is in exercises/docs/level-1/1_which_pump. Every method below
- * that says TODO is yours to finish.
+ * Solution of the exercise in exercises/docs/level-1/1_which_pump.
  */
 public class WhichPump {
 
@@ -35,42 +32,90 @@ public class WhichPump {
             new Color(0xD98200), Color.DARK_GRAY};
 
     public static void main(String[] args) {
-        // Your program starts here
+        // Step 1
+        System.out.println(allDeaths() + " deaths at " + ADDRESSES.size() + " addresses");
+
+        // Step 2 and 3
+        for (ServicePoint pump : PUMPS) {
+            System.out.println(pump.name() + ": " + deathsNear(pump));
+        }
+        pumpMap().show();
+
+        // Step 4
+        for (int meters : new int[] {50, 100, 150, 200, 250, 300, 400}) {
+            System.out.println("Within " + meters + " m of Broad Street: " + deathsWithin(PUMPS.getFirst(), meters(meters)));
+        }
+
+        // Step 5
+        System.out.printf("Workhouse: %s. The same part of 70 brewers: %.1f%n", part(5, 535), 70 * part(5, 535).value());
+
+        // Step 6
+        dayChart().show();
+        System.out.println("Fell ill before the handle was off: " + illBefore(HANDLE_OFF) + ", from that day on: "
+                + (illBefore(LocalDate.MAX) - illBefore(HANDLE_OFF)));
     }
 
     /** Step 1: how many people died, at all addresses together. */
     static int allDeaths() {
-        return 0; // TODO
+        int deaths = 0;
+        for (CholeraAddress address : ADDRESSES) {
+            deaths += address.deaths();
+        }
+        return deaths;
     }
 
     /** Step 2: how far it is from this address to this pump, in a straight line. */
     static Length distance(CholeraAddress address, ServicePoint pump) {
-        return null; // TODO
+        return address.place().distanceTo(pump.place());
     }
 
     /** Step 2: the pump with the shortest distance. */
     static ServicePoint nearest(CholeraAddress address) {
-        return null; // TODO
+        ServicePoint best = PUMPS.getFirst();
+        for (ServicePoint pump : PUMPS) {
+            if (distance(address, pump).lt(distance(address, best))) {
+                best = pump;
+            }
+        }
+        return best;
     }
 
     /** Step 3: how many people died at the addresses that have this pump as the nearest one. */
     static int deathsNear(ServicePoint pump) {
-        return 0; // TODO
+        int deaths = 0;
+        for (CholeraAddress address : ADDRESSES) {
+            if (nearest(address).equals(pump)) {
+                deaths += address.deaths();
+            }
+        }
+        return deaths;
     }
 
     /** Step 4: how many people died at the addresses that are at most this far from a pump. */
     static int deathsWithin(ServicePoint pump, Length farthest) {
-        return 0; // TODO
+        int deaths = 0;
+        for (CholeraAddress address : ADDRESSES) {
+            if (distance(address, pump).le(farthest)) {
+                deaths += address.deaths();
+            }
+        }
+        return deaths;
     }
 
     /** Step 5: which part of a group died. */
     static Probability part(int deaths, int people) {
-        return null; // TODO
+        return new Probability((double) deaths / people);
     }
 
     /** Step 6: how many people fell ill before this day. */
     static int illBefore(LocalDate day) {
-        return 0; // TODO
+        int ill = 0;
+        for (OutbreakDay one : DAYS) {
+            if (one.day().isBefore(day)) {
+                ill += one.ill();
+            }
+        }
+        return ill;
     }
 
     static Length meters(double number) {

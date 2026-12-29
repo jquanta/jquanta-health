@@ -4,7 +4,6 @@ import jquanta.common.maps.GeoPlace;
 import jquanta.health.care.PopulationCell;
 import jquanta.health.care.ServicePoint;
 import org.djunits.quantity.Duration;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -15,7 +14,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 /**
- * Checks your methods in NearestIcu. The tests are switched off: remove the line with @Disabled to switch one on.
+ * Checks your methods in NearestIcu.
  */
 public class NearestIcuTest {
 
@@ -24,7 +23,6 @@ public class NearestIcuTest {
     private static final PopulationCell VLISSINGEN = COUNTRY.cellAt(new GeoPlace(51.45, 3.58));
     private static final PopulationCell AXEL = COUNTRY.cellAt(new GeoPlace(51.27, 3.91));
 
-    @Disabled("Step 1: remove this line")
     @Test
     public void testTime() {
         Duration time = NearestIcu.time(GOES, VLISSINGEN);
@@ -33,7 +31,6 @@ public class NearestIcuTest {
         assertEquals(COUNTRY.overLand(GOES.place(), VLISSINGEN).si / 1000, minutes(time), 1e-6);
     }
 
-    @Disabled("Step 1: remove this line")
     @Test
     public void testNearest() {
         assertEquals(GOES, NearestIcu.nearest(HOSPITALS, VLISSINGEN));
@@ -41,7 +38,6 @@ public class NearestIcuTest {
         assertEquals(GOES, NearestIcu.nearest(List.of(GOES), AXEL));
     }
 
-    @Disabled("Step 2: remove this line")
     @Test
     public void testPlan() {
         Map<PopulationCell, ServicePoint> plan = NearestIcu.plan(List.of(GOES, TERNEUZEN));
@@ -50,7 +46,6 @@ public class NearestIcuTest {
         assertEquals(TERNEUZEN, plan.get(AXEL));
     }
 
-    @Disabled("Step 3: remove this line")
     @Test
     public void testPeopleOf() {
         Map<PopulationCell, ServicePoint> plan = NearestIcu.plan(List.of(GOES, TERNEUZEN));
@@ -59,7 +54,6 @@ public class NearestIcuTest {
         assertEquals(people(HOMES), people.get(GOES) + people.get(TERNEUZEN), "Everybody has one hospital");
     }
 
-    @Disabled("Step 4: remove this line")
     @Test
     public void testInstead() {
         Map<ServicePoint, Integer> people = NearestIcu.instead(NearestIcu.plan(HOSPITALS), TERNEUZEN);
@@ -68,7 +62,6 @@ public class NearestIcuTest {
         assertEquals(NearestIcu.peopleOf(NearestIcu.plan(HOSPITALS)).get(TERNEUZEN), people.get(GOES));
     }
 
-    @Disabled("Step 5: remove this line")
     @Test
     public void testBedFor() {
         assertEquals(GOES, NearestIcu.bedFor(1, GOES.place()));
