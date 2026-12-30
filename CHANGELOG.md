@@ -22,6 +22,7 @@ The first version, with epidemics, hospitals and medicines, in nine exercises. F
 
 - [The homepage](https://jquanta.dev/health/) shows all exercises.
 - [For teachers](https://jquanta.dev/health/docs/for_teachers.html) shows which topics the exercises cover, what they build on, and helps you choose an exercise, do it for real, and discuss it.
+- On many exercise pages, the names of data and of ready-made code are links now. One click shows you the numbers or the code on GitHub.
 
 ### The library
 

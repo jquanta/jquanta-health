@@ -9,7 +9,7 @@ In intensive care, machines and people watch every breath of a patient, day and 
 - **Level:** 2, from about 15 years old
 - **Health:** how far people are from help, what a hospital does for its area, and what happens if it's full
 - **Java:** a `Map`, streams or loops, and sorting by distance
-- **You get:** 76 hospitals, all people of the Netherlands in squares of 500 meters, and the ways over the water
+- **You get:** [76 hospitals](https://github.com/jquanta/jquanta-health/blob/master/exercises/src/main/resources/data/netherlands/rivm/hospitals.csv), all people of the Netherlands in squares of 500 meters, and the ways over the water
 
 It helps if you did [Where do you put five ambulance stations?](../3_ambulance_stations/ambulance_stations.md) first. There, *you* chose the places. Here, they are already there.
 

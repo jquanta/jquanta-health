@@ -9,7 +9,7 @@
 - **Level:** 2, from about 15 years old
 - **Health:** what a vaccine changes, the difference between getting ill and dying, and what a report is worth
 - **Java:** records, loops over a list, a function as a parameter, and charts
-- **You get:** 86 years of measles in England and Wales, the babies that were born, and the tests of a laboratory
+- **You get:** [86 years of measles](https://github.com/jquanta/jquanta-health/blob/master/exercises/src/main/resources/data/united-kingdom/ukhsa/measles_england_wales.csv) in England and Wales, [the babies that were born](https://github.com/jquanta/jquanta-health/blob/master/exercises/src/main/resources/data/united-kingdom/ons/births_england_wales.csv), and the tests of a laboratory
 
 It helps if you did [How does measles go through a school?](../1_measles_at_school/measles_at_school.md) first. There, you see how one child infects the others.
 
@@ -170,7 +170,7 @@ What does that do to your other answers? The vaccine prevented about twice as ma
 
 ## Step 6: can you trust these numbers?
 
-In the past, the reports were too low. What about today? Few doctors have ever seen measles, and other illnesses give you spots too. So now a laboratory tests it. For England only, `TESTED` has the reports and the ones that a test confirmed.
+In the past, the reports were too low. What about today? Few doctors have ever seen measles, and other illnesses give you spots too. So now a laboratory tests it. For England only, [`TESTED`](https://github.com/jquanta/jquanta-health/blob/master/exercises/src/main/resources/data/united-kingdom/ukhsa/measles_tests_england.csv) has the reports and the ones that a test confirmed.
 
 1. Finish the method `percentConfirmed`. Try it with all of `TESTED`.
 2. England is a part of England and Wales. So which of the two must have the most reports?
