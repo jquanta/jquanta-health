@@ -31,3 +31,7 @@ The first version, with epidemics, hospitals and medicines, in nine exercises. F
 - `CholeraAddress` and `OutbreakDay` have the numbers of John Snow, `Admissions` the patients of 2020, and `MeaslesYear` the measles of one year.
 - `Region` knows how far it is if you can't go through the water, for the squares of `PopulationCell`. `ServicePoint` is a place where people get help, such as a hospital.
 - `Medicine` knows how much of it is left in your body.
+
+### Uses
+
+- Java 25, DJUnits 6.1.0, and JQuanta Common 0.7.0 for the charts, maps and chances.
