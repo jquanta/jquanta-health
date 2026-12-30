@@ -1,6 +1,7 @@
 package jquanta.health.exercises.level2;
 
 import jquanta.common.maps.ColorScale;
+import jquanta.common.maps.DutchGrid;
 import jquanta.common.maps.GeoPlace;
 import jquanta.common.maps.SimpleMap;
 import jquanta.health.care.PopulationCell;
@@ -13,6 +14,8 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 /**
  * Solution of the exercise in exercises/docs/level-2/4_the_nearest_icu.
@@ -66,10 +69,12 @@ public class NearestIcu {
         for (String place : List.of("Goes", "Terneuzen", "Den Helder", "Delft", "Emmen")) {
             closed(plan, hospital(place));
         }
-        List<ServicePoint> missed = HOSPITALS.stream().sorted(Comparator.comparingDouble(
-                (ServicePoint closed) -> -extraTime(plan, closed).si)).limit(5).toList();
-        missed.forEach(closed -> System.out.printf("Missed the most: %s, %.0f million minutes%n", closed.name(),
-                minutes(extraTime(plan, closed)) / 1e6));
+        // Calculate the time once for every hospital, and then sort. That is much quicker than to calculate it while you sort
+        Map<ServicePoint, Double> extraMinutes = new HashMap<>();
+        HOSPITALS.forEach(closed -> extraMinutes.put(closed, minutes(extraTime(plan, closed))));
+        extraMinutes.entrySet().stream().sorted(Map.Entry.<ServicePoint, Double>comparingByValue().reversed()).limit(5)
+                .forEach(entry -> System.out.printf("Missed the most: %s, %.0f million minutes%n", entry.getKey().name(),
+                        entry.getValue() / 1e6));
 
         // Step 5
         GeoPlace tilburg = hospital("Tilburg").place();
@@ -94,14 +99,14 @@ public class NearestIcu {
     static final Duration QUARTER = new Duration(15, Duration.Unit.min);
 
     /** Extra challenge: the homes with a drive of more than 15 minutes. */
-    static List<PopulationCell> outside(Map<PopulationCell, ServicePoint> plan) {
-        return HOMES.stream().filter(home -> time(plan.get(home), home).gt(QUARTER)).toList();
+    static Set<PopulationCell> outside(Map<PopulationCell, ServicePoint> plan) {
+        return HOMES.stream().filter(home -> time(plan.get(home), home).gt(QUARTER)).collect(Collectors.toSet());
     }
 
     /** Extra challenge: how many of these people have a drive of at most 15 minutes from a new hospital in this square. */
-    static int newWithinReach(List<PopulationCell> outside, PopulationCell place) {
-        GeoPlace center = place.center();
-        return people(outside.stream().filter(home -> COUNTRY.overLand(center, home).divide(SPEED).le(QUARTER)).toList());
+    static int newWithinReach(Set<PopulationCell> outside, PopulationCell place) {
+        return people(COUNTRY.within(place.center(), SPEED.multiply(QUARTER))
+                .stream().filter(outside::contains).toList());
     }
 
     /** A square, and how many people live in the circle around it. */
@@ -114,24 +119,30 @@ public class NearestIcu {
      * than a square that we already know has within reach. So the slow part, the way over land, is left for a few squares only.
      */
     static PopulationCell bestNewPlace(Map<PopulationCell, ServicePoint> plan) {
-        List<PopulationCell> outside = outside(plan);
-        List<Circle> circles = SQUARES.parallelStream().map(square -> new Circle(square, peopleInCircle(outside, square)))
+        Set<PopulationCell> outside = outside(plan);
+        List<PopulationCell> homes = List.copyOf(outside);
+        // Billions of steps: with the numbers in arrays, they are next to each other in the memory, and that is much quicker
+        double[] x = homes.stream().mapToDouble(home -> home.corner().x()).toArray();
+        double[] y = homes.stream().mapToDouble(home -> home.corner().y()).toArray();
+        int[] people = homes.stream().mapToInt(PopulationCell::people).toArray();
+        List<Circle> circles = SQUARES.parallelStream()
+                .map(square -> new Circle(square, peopleInCircle(x, y, people, square.corner())))
                 .sorted(Comparator.comparingInt(Circle::people).reversed()).toList();
         int found = circles.stream().limit(10).mapToInt(circle -> newWithinReach(outside, circle.square())).max().orElseThrow();
         List<PopulationCell> left = circles.stream().filter(circle -> circle.people() >= found).map(Circle::square).toList();
         return left.parallelStream().max(Comparator.comparingInt(square -> newWithinReach(outside, square))).orElseThrow();
     }
 
-    /** How many of these people live within 15 kilometers of this square, and a tiny bit more, to be safe. */
-    private static int peopleInCircle(List<PopulationCell> homes, PopulationCell square) {
+    /** How many of these people live within 15 kilometers of this corner, and a tiny bit more, to be safe. */
+    private static int peopleInCircle(double[] x, double[] y, int[] people, DutchGrid corner) {
         double radius = 1.001 * SPEED.multiply(QUARTER).si;
-        int people = 0;
-        for (PopulationCell home : homes) {
-            double east = home.corner().x() - square.corner().x();
-            double north = home.corner().y() - square.corner().y();
-            people += east * east + north * north <= radius * radius ? home.people() : 0;
+        int sum = 0;
+        for (int i = 0; i < people.length; i++) {
+            double east = x[i] - corner.x();
+            double north = y[i] - corner.y();
+            sum += east * east + north * north <= radius * radius ? people[i] : 0;
         }
-        return people;
+        return sum;
     }
 
     /** Step 1: the drive over land. */
