@@ -11,7 +11,7 @@ But there is no bridge. The ambulance has to go around, through a tunnel in the 
 - **Level:** 2, from about 15 years old
 - **Health:** where people live, how far they are from help, and why water is in the way
 - **Java:** a method that takes a method, searching for the best one, and averages with weights
-- **You get:** a map of Zeeland in squares, with the people in every square, 132 villages and towns, and the way over land
+- **You get:** a map of Zeeland in squares, with [the people in every square](https://github.com/jquanta/jquanta-health/blob/master/exercises/src/main/resources/data/netherlands/cbs/squares_zeeland.csv), [132 villages and towns](https://github.com/jquanta/jquanta-health/blob/master/exercises/src/main/resources/data/netherlands/openstreetmap/villages_zeeland.csv), and the way over land
 
 It helps if you did [The long way around Africa](https://jquanta.dev/geography/exercises/docs/level-1/1_around_africa/around_africa.html) in JQuanta Geography first. There, a ship has to go around the land. Here, an ambulance has to go around the water.
 

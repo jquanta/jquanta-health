@@ -17,7 +17,7 @@ Guess first: people travel 90% less, from the first day on. How many of them don
 
 ## The science: near, large, or far away
 
-In every square, there are three groups: people who are not infected yet, contagious people, and immune people. `SirState` keeps them together.
+In every square, there are three groups: people who are not infected yet, contagious people, and immune people. [`SirState`](https://github.com/jquanta/jquanta-health/blob/master/lib/src/main/java/jquanta/health/epidemics/SirState.java) keeps them together.
 
 Most of your contacts are close to home. But some are not: at work, with family, or at a concert. We choose that on a normal day, **10%** of all contacts are outside your own square. Where? Two things matter:
 
@@ -175,7 +175,7 @@ Is that useless? No. In 11 days, a hospital can add beds, and a school can prepa
 
 ## Step 5: the real spring of 2020
 
-`ADMISSIONS` has the real patients in Dutch hospitals, for each province and each day. Does the model look like it?
+[`ADMISSIONS`](https://github.com/jquanta/jquanta-health/blob/master/exercises/src/main/resources/data/netherlands/coronawatchnl/admissions.csv) has the real patients in Dutch hospitals, for each province and each day. Does the model look like it?
 
 1. Finish the method `reached`: on which day did every province have at least 5 patients for every 100,000 people?
 2. Show `provinceChart()`. What looks like your map? What doesn't?
