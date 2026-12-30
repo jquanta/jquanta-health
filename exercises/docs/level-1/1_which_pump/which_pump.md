@@ -21,7 +21,7 @@ A doctor looks at one patient, and asks: *what* does this person have? Snow look
 
 ## Step 1: count the people
 
-Open `exercises/src/main/java/jquanta/health/exercises/level1/WhichPump.java`. `ADDRESSES` is a list with every address where people died. Each one has a `place()`, and `deaths()`: how many people died there.
+Open `exercises/src/main/java/jquanta/health/exercises/level1/WhichPump.java`. [`ADDRESSES`](https://github.com/jquanta/jquanta-health/blob/master/exercises/src/main/resources/data/united-kingdom/john-snow/deaths.csv) is a list with every address where people died. Each one has a `place()`, and `deaths()`: how many people died there.
 
 1. Finish the method `allDeaths`.
 2. How many addresses are there? How many people died at the worst one?
@@ -158,7 +158,7 @@ And there was the opposite too. A woman of 59, far away in Hampstead, died of ch
 
 On 7 September, Snow told his story to the men who looked after that part of town. The next day, they took the **handle** off the pump. Without it, nobody could get water.
 
-That's the end of the story that people often tell. But you have the numbers of every day, in `DAYS`.
+That's the end of the story that people often tell. But you have the numbers of every day, in [`DAYS`](https://github.com/jquanta/jquanta-health/blob/master/exercises/src/main/resources/data/united-kingdom/john-snow/days.csv).
 
 1. Show the chart, with `dayChart().show()`. On which day did the most people fall ill? What happened after 8 September?
 2. Finish the method `illBefore`. How many people had fallen ill before the handle was off? How many on that day or later?
