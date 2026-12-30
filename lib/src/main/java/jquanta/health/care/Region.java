@@ -169,6 +169,17 @@ public final class Region {
         return !Float.isInfinite(distances.computeIfAbsent(number(from), this::distancesFrom)[end]);
     }
 
+    /// All squares that you can reach over land within this distance, the closest one first. The first one is the square with this
+    /// place in it. This is much quicker than asking the distance to every square, because it stops looking when it is too far.
+    ///
+    /// @param most the longest way that is still all right
+    /// @throws IllegalArgumentException if the place is not in this region
+    public List<PopulationCell> within(GeoPlace from, Length most) {
+        List<PopulationCell> reached = new ArrayList<>();
+        distancesFrom(number(from), (float) most.si, reached);
+        return List.copyOf(reached);
+    }
+
     /// A grid for on the map, with one value for every square. A place without a square, such as the water, has no color.
     ///
     /// @param value the value of a square, or Double.NaN for no color
@@ -244,6 +255,17 @@ public final class Region {
 
     /// The algorithm of Dijkstra: always go on from the closest square that isn't finished.
     private float[] distancesFrom(int start) {
+        double[] shortest = distancesFrom(start, Float.POSITIVE_INFINITY, new ArrayList<>());
+        // A program can ask for hundreds of starts. A float takes half the memory, and is still right to a centimeter
+        float[] result = new float[shortest.length];
+        for (int i = 0; i < result.length; i++) {
+            result[i] = (float) shortest[i];
+        }
+        return result;
+    }
+
+    /// Looks for the shortest ways, and stops after this many meters. The squares that it reaches are added to the list.
+    private double[] distancesFrom(int start, float most, List<PopulationCell> reached) {
         double[] shortest = new double[cells.size()];
         Arrays.fill(shortest, Double.POSITIVE_INFINITY);
         shortest[start] = 0;
@@ -254,6 +276,10 @@ public final class Region {
             if (here.meters() > shortest[here.cell()]) {
                 continue;
             }
+            if ((float) here.meters() > most) {
+                break;
+            }
+            reached.add(cells.get(here.cell()));
             for (Step step : steps.get(here.cell())) {
                 double meters = here.meters() + step.meters();
                 if (meters < shortest[step.to()]) {
@@ -262,12 +288,7 @@ public final class Region {
                 }
             }
         }
-        // A program can ask for hundreds of starts. A float takes half the memory, and is still right to a centimeter
-        float[] result = new float[shortest.length];
-        for (int i = 0; i < result.length; i++) {
-            result[i] = (float) shortest[i];
-        }
-        return result;
+        return shortest;
     }
 
     private Integer number(double x, double y) {

@@ -195,7 +195,7 @@ In Flevoland, about 4 kilometers northwest of the village of Biddinghuizen, at 5
 
 Funny: nobody lives in that square. It lies between Lelystad, Dronten and Biddinghuizen, close enough to all three. If you build it in one of those towns, you reach fewer people: 89,520 more from Lelystad, for example.
 
-Is your program slow? A way over land is never shorter than a straight line. So first count the people in a circle around every square, which is quick. Then look for the way over land only for the best circles.
+Is your program slow? A way over land is never shorter than a straight line. So first count the people in a circle around every square, which is quick. Then look for the way over land only for the best circles. `COUNTRY.within(place, distance)` does that quickly: it gives all squares that you can reach, and stops looking when it is too far.
 
 </details>
 
