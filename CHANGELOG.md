@@ -29,7 +29,7 @@ The first version, with epidemics, hospitals and medicines, in nine exercises. F
 
 - `SirState` has the three groups of an epidemic, and knows the next day. `District` is a square of 10 kilometers with its people.
 - `CholeraAddress` and `OutbreakDay` have the numbers of John Snow, `Admissions` the patients of 2020, and `MeaslesYear` the measles of one year.
-- `Region` knows how far it is if you can't go through the water, for the squares of `PopulationCell`. `ServicePoint` is a place where people get help, such as a hospital.
+- `Region` knows how far it is if you can't go through the water, for the squares of `PopulationCell`, and which squares you can reach within a distance. `ServicePoint` is a place where people get help, such as a hospital.
 - `Medicine` knows how much of it is left in your body.
 
 ### Uses

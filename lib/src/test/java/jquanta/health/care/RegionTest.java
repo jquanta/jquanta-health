@@ -50,6 +50,25 @@ public class RegionTest {
         assertEquals(all, ISLANDS.overLand(ISLANDS.cells().getLast().center(), ISLANDS.cells().get(4)).si, 0.01);
     }
 
+    /** The squares within a distance are the ones that overLand gives the same or a shorter way to. */
+    @Test
+    public void testWithin() {
+        GeoPlace north = ISLANDS.cells().get(4).center();
+        assertEquals(List.of(ISLANDS.cells().get(4)), ISLANDS.within(north, new Length(499, Length.Unit.m)));
+        // Exactly as far as the way itself still counts
+        assertTrue(ISLANDS.within(north, new Length(1, Length.Unit.km)).contains(ISLANDS.cells().getFirst()));
+        for (int meters = 0; meters <= 7_000; meters += 250) {
+            Length most = new Length(meters, Length.Unit.m);
+            List<PopulationCell> reached = ISLANDS.within(north, most);
+            assertEquals(ISLANDS.cells().stream().filter(cell -> ISLANDS.overLand(north, cell).le(most)).count(), reached.size());
+            assertTrue(reached.stream().allMatch(cell -> ISLANDS.overLand(north, cell).le(most)));
+        }
+        // Over the bridge too, and the farthest one last
+        assertEquals(6, ISLANDS.within(north, new Length(7, Length.Unit.km)).size());
+        assertEquals(ISLANDS.cells().getLast(), ISLANDS.within(north, new Length(7, Length.Unit.km)).getLast());
+        assertThrows(IllegalArgumentException.class, () -> ISLANDS.within(place(103_300, 400_250), new Length(1, Length.Unit.km)));
+    }
+
     @Test
     public void testNoWay() {
         Region alone = new Region(ISLANDS.cells(), List.of());
