@@ -4,12 +4,12 @@
 
 ![Two schools with one sick student. In one, nobody is immune. In the other, 95 of 100 are](measles.svg)
 
+It was a boarding school: a school where the students also live and sleep. And the virus can stay in the air of a room for up to two hours, when the sick student has already left. So why did it stop so soon? You build this school in your computer, and let the virus in.
+
 - **Level:** 2, from about 15 years old
 - **Health:** how a virus spreads, and how vaccination protects a group
 - **Java:** an `enum`, an array, chance, and repeating a simulation
 - **You get:** an empty file
-
-Guess first: how many of the 663 students would have been sick if nobody had been vaccinated?
 
 It helps if you did [A billion bacteria](https://jquanta.dev/biology/docs/a_billion_bacteria.html) in JQuanta Biology first. There, you find out how fast something grows that doubles again and again.
 
@@ -18,6 +18,8 @@ It helps if you did [A billion bacteria](https://jquanta.dev/biology/docs/a_bill
 Measles is a disease that you get from a virus. It travels through the air, when somebody breathes, coughs or sneezes. You get a high fever and a rash, and some people get very ill.
 
 If nobody is protected, one sick person infects about 12 to 18 others. We use 15. After that, people are *immune*: they can't get it again. You can also become immune without being sick, with a vaccination.
+
+**Guess first:** how many of the 663 students would have been sick if nobody had been vaccinated: **about 100**, **about half** or **all 663**?
 
 ## Step 1: a school without vaccinations
 
@@ -31,7 +33,7 @@ Make a school of 663 students. One of them is sick. Then play in rounds of about
 
 - Everybody who is sick meets 15 students, by chance.
 - If such a student is not immune, they are sick in the next round.
-- Who was sick, is immune in the next round.
+- A student who was sick is immune in the next round.
 
 Stop when nobody is sick anymore. How many are sick in each round? Draw it with `SimpleChart`.
 
@@ -75,7 +77,7 @@ Why does it stop, even though nobody does anything against it?
 
 ## Step 2: the real school
 
-This really happened, at a boarding school in the United States. In 2003, a student had caught measles abroad. 629 of the 663 students had been vaccinated twice. Give them the state `IMMUNE`, and run your program ten times.
+The real school was in the United States. In 2003, a student had caught measles abroad. 629 of the 663 students had been vaccinated twice. Give them the state `IMMUNE`, and run your program ten times.
 
 <details>
 <summary>The answer</summary>
@@ -101,7 +103,7 @@ So what happened in the real school was a bit of bad luck, but not strange at al
 
 Some people can't be vaccinated, for example because they are too young, or because of an illness. Suppose that you are one of them. Does it help you if the *others* are vaccinated?
 
-Change the share of immune students from 0% to 98%. Repeat every outbreak 1000 times. Which share of the students who are *not* immune gets sick? Draw a chart.
+Change the share of immune students from 0% to 98%. Repeat every outbreak 1,000 times. Which share of the students who are *not* immune gets sick? Draw a chart.
 
 <details>
 <summary>What the chart should look like</summary>
@@ -142,7 +144,7 @@ A sick student meets 15 others. Suppose that 20% of them are not immune. How man
 
 If fewer than 1 of the 15 is not immune. That is less than 6.7%, so **more than 93%** must be immune.
 
-For measles, doctors say that at least 95% should be vaccinated. Now you know where such a number comes from.
+For measles, the World Health Organization says that at least 95% should have two doses of the vaccine. Now you know where such a number comes from.
 
 </details>
 
@@ -234,26 +236,70 @@ Always ask: how many of *how many*?
 
 ## How sure is this?
 
+- **Exact:** the limit, 1 − 1 ÷ infects, if everybody meets everybody by chance.
 - **Measured:** the numbers of the real school.
 - **Our choice:** 15 contacts for everybody, and rounds of two weeks. Scientists found very different numbers of contacts in different places.
-- **Left out:** your friends are not chosen by chance, sick students stay at home, and the school did something against the outbreak. Also, 26 students had been vaccinated once. Your program treats them as not immune, and in real life, most of them probably were.
+- **By chance:** who meets whom. That's why you repeat every outbreak many times.
+
+**Left out:**
+
+- Friends and classes. You don't meet people by chance.
+- What people do. Sick students stay in bed, and the real school did something against the outbreak.
+- The 26 students with one vaccination. Your program treats them as not immune, and in real life, most of them probably were.
+
+So don't trust the number of sick students in one outbreak. Trust that the virus stops when almost everybody is immune, and that it doesn't when only half of them are.
 
 ## Extra challenges
 
-- **Stay at home.** Let sick students stay at home after they have met 5 others. How many must be immune now?
-- **One class.** Put all students who are not immune in the same class, and let students meet mostly their own class. Is 95% in the whole school still enough?
-- **Your own virus.** Give it another number of contacts, and find the limit, first with a calculation and then with your program.
+**Stay at home.** Sick students now meet only 5 others, and then they stay at home. How many percent must be immune now? Check it with your program.
 
-Finished, or really stuck? There is a solution as well. Ask your parent or teacher: [this is where they find it](https://github.com/jquanta/jquanta-health#for-parents-and-teachers).
+<details>
+<summary>The answer</summary>
 
-## Where the numbers come from
+The limit is 1 − 1 ÷ 5 = **80%** instead of 93%. In our program, this many students got sick on average, the first one included:
+
+| Immune | Sick |
+|---|---|
+| 70% | 76 |
+| 75% | 29 |
+| 80% | 9 |
+| 85% | 3.4 |
+| 90% | 2.0 |
+
+It isn't a wall, but a slope: close to the limit, chance decides.
+
+</details>
+
+**One class.** 95% of the school is immune. But all 34 others are in the same class, and one of them gets sick. Everybody meets 10 students in their own class, and 5 in the whole school. Is 95% still enough?
+
+<details>
+<summary>The answer</summary>
+
+No. All **34** get sick, almost every time. If the same 34 students are spread over the school, it's only 2.4 on average.
+
+So 95% of a country isn't enough if the others all live in the same village, or go to the same school.
+
+</details>
+
+**Your own virus.** Give it another number of contacts. Find the limit, first with a calculation and then with your program.
+
+<details>
+<summary>The answer</summary>
+
+The calculation is always 1 − 1 ÷ infects. For example: with 4 others, it's 75%, and with 10, it's 90%. In your program, outbreaks don't end suddenly at that limit. They get smaller and smaller.
+
+</details>
+
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
+
+## Where this comes from
 
 - **The school:** [A limited measles outbreak in a highly vaccinated US boarding school](https://pubmed.ncbi.nlm.nih.gov/16322148/) (2005).
 - **The number of contacts:** [The basic reproduction number of measles](https://pubmed.ncbi.nlm.nih.gov/28757186/) (2017).
-- **The disease:** [Measles](https://www.who.int/news-room/fact-sheets/detail/measles), World Health Organization.
+- **The disease, and two hours in the air:** [Measles](https://www.who.int/news-room/fact-sheets/detail/measles), World Health Organization.
 - **The flu:** [Estimates of the reproduction number for seasonal, pandemic, and zoonotic influenza](https://pmc.ncbi.nlm.nih.gov/articles/PMC4169819/) (2014). **COVID-19:** [Report 9](https://www.imperial.ac.uk/mrc-global-infectious-disease-analysis/disease-areas/covid-19/report-9-impact-of-npis-on-covid-19), Imperial College London (2020).
 - **93 and 97 of 100:** [Measles vaccination](https://www.cdc.gov/measles/vaccines/), CDC.
 - **The children in 2025:** [Measles](https://www.who.int/news-room/fact-sheets/detail/measles), World Health Organization.
-- **The 95%:** [Measles](https://en.wikipedia.org/wiki/Measles) on Wikipedia.
+- **The 95%:** [Measles deaths down 88% since 2000, but cases surge](https://www.who.int/news/item/28-11-2025-measles-deaths-down-88--since-2000--but-cases-surge), World Health Organization (2025).
 
 **Next:** [What does flattening the curve change?](../2_flatten_the_curve/flatten_the_curve.md), about the same thing with 17 million people, and too few beds.

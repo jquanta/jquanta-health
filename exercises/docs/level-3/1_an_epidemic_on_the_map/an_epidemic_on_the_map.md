@@ -4,7 +4,7 @@
 
 ![Three maps of squares. First one square is red, then the squares around it and one far away, and then all of them](squares.svg)
 
-On 27 February 2020, the Netherlands heard of its first patient with COVID-19, in a hospital in Tilburg. A month later, there were patients in every province. A virus has no legs. So who carried it?
+On 27 February 2020, the Netherlands heard of its first patient with COVID-19, in a hospital in Tilburg. A month later, there were patients in every province. A virus has no legs, so people carried it. You build a country with real numbers, let a virus travel over the map, and then you close the roads.
 
 - **Level:** 3, from about 17 years old
 - **Health:** how people take an illness with them, and which measures help
@@ -12,8 +12,6 @@ On 27 February 2020, the Netherlands heard of its first patient with COVID-19, i
 - **You get:** the people of the Netherlands in squares of 10 kilometers, and the real patients of 2020
 
 It helps if you did [What does flattening the curve change?](../../level-2/2_flatten_the_curve/flatten_the_curve.md) first. There, the whole country was one group of people. Now, the country gets a map.
-
-Guess first: people travel 90% less, from the first day on. How many of them don't get the virus, thanks to that?
 
 ## The science: near, large, or far away
 
@@ -24,7 +22,9 @@ Most of your contacts are close to home. But some are not: at work, with family,
 - **How many people live there.** More people go to a city than to a village.
 - **How far it is.** Twice as far means four times as few visits.
 
-So the pull of a square is **people ÷ distance²**. It looks like the gravity between two planets, and that's what scientists call it: a **gravity model**. It works surprisingly well for travelers.
+So the pull of a square is **people ÷ distance²**. It looks like the gravity between two planets, so scientists call it a **gravity model**. It works surprisingly well for travelers.
+
+**Guess first:** from the first day on, people travel 90% less. How many of the people who would get the virus don't get it now: **half of them**, **a tenth of them** or **nobody**?
 
 ## Step 1: who goes where?
 
@@ -139,7 +139,7 @@ The busiest day is day **65**. Then 21.9% of all people are contagious. In the e
 
 `plans()` has five plans. "90% less travel" means that people have the same number of contacts, but almost all of them close to home. "25% fewer contacts" means that they travel as before, but meet fewer people, everywhere.
 
-Which plan is the best? Guess first. Then calculate for each of them the busiest day, how many people are contagious on that day, and how many are infected in the end.
+Which plan do you think is the best? Write it down. Then calculate for each of them the busiest day, how many people are contagious on that day, and how many are infected in the end.
 
 <details>
 <summary>The answer</summary>
@@ -154,9 +154,9 @@ Which plan is the best? Guess first. Then calculate for each of them the busiest
 
 Closing the roads on day 30 wins **one day**. On that day, hardly anybody is ill, so it looks early. But the virus is already everywhere.
 
-If you do it on day 1, you win 11 days. Even with 99% less travel, it's only 23 days. And in the end, *just as many* people have been infected. So the answer to the first question is: nobody.
+If you do it on day 1, you win 11 days. Even with 99% less travel, it's only 23 days. And in the end, *just as many* people have been infected: 88.9%. So closing the roads saves **nobody** from the virus.
 
-But if everybody meets a quarter fewer people, the peak is only about half as high.
+But if everybody meets a quarter fewer people, the peak is only about half as high, and 15 of every 100 people never get the virus who would get it without a plan.
 
 </details>
 
@@ -171,7 +171,7 @@ Why is that? Every infected person infects 2.4 others. If you can't go to anothe
 
 Scientists looked at 23 studies about influenza, and found the same. Travel restrictions inside a country made the peak about a week and a half later. But they made the number of ill people less than 2% smaller.
 
-Is that useless? No. In 11 days, a hospital can add beds, and a school can prepare. And for an island, it can be very different, if *nobody* goes there.
+Is that useless? No. In 11 days, a hospital can add beds. And for an island, it can be very different, if *nobody* goes there.
 
 ## Step 5: the real spring of 2020
 
@@ -208,29 +208,75 @@ Also, Limburg got more patients than Brabant. The model has only one start, in T
 
 ## What it means for people
 
-In an epidemic, people often want to close a border first. It sounds logical, and it hurts others more than yourself. Your model shows what it can do: it buys time. And it shows what it can't do.
+In an epidemic, people often want to close a border first. It sounds logical. Your model shows what it can do: it buys time. And it shows what it can't do.
 
 But a model doesn't choose. Fewer contacts also means: no school, no visits to your grandmother, and shops that go bankrupt. A program can tell you what happens to the virus. It can't tell you what that is worth.
 
 ## How sure is this?
 
+- **Exact:** nothing. This is a model with averages, and people aren't averages.
 - **Measured:** where people live, and the patients of 2020.
 - **Estimated in March 2020:** 2.4 others, and 6.5 days.
 - **Our choice:** 10% of the contacts away from home, 100 people in Tilburg, and the distance times itself. If you choose 2% instead of 10%, the peak comes about a week later. The conclusion stays the same.
-- **Left out:** chance. The model can have 0.01 contagious people in a square, and they go on infecting others. In real life, that is nobody at all, or one person. So a real virus arrives later in small places, and sometimes it dies out there. Also left out: children and old people, the difference between a city and a village, and people who change what they do because they are afraid.
-- **Patients aren't infections.** Somebody comes to a hospital one or two weeks after they were infected. So the dates of step 5 are later than the days in your model.
+
+**Left out:**
+
+- Chance. The model can have 0.01 contagious people in a square, and they go on infecting others. In real life, that is nobody at all, or one person. So a real virus arrives later in small places, and sometimes it dies out there.
+- Children and old people, and the difference between a city and a village.
+- Fear. People change what they do when they see bad news.
+- The time between an infection and a hospital: one or two weeks. So the dates of step 5 are later than the days in your model.
 
 Don't trust a single day in this model. Trust the difference between two plans.
 
 ## Extra challenges
 
-- **Another start.** Begin in Groningen, or in Amsterdam. Does the peak of the country come earlier or later?
-- **Only the south.** Let only the people within 60 kilometers of Tilburg have 50% fewer contacts, from day 20 on. Does it help the others?
-- **With chance.** Round the new infections in every square to whole numbers, by chance. Run it 20 times. How often does the epidemic die out by itself, if you begin with 3 people instead of 100?
+**Another start.** Begin in Groningen, or in Amsterdam. Does the peak of the country come earlier or later?
 
-Finished, or really stuck? There is a solution as well. Ask your parent or teacher: [this is where they find it](https://github.com/jquanta/jquanta-health#for-parents-and-teachers).
+<details>
+<summary>The answer</summary>
 
-## Where the numbers come from
+It hardly matters.
+
+| Start | Busiest day | Contagious then |
+|---|---|---|
+| Amsterdam | 64 | 21.9% |
+| Tilburg | 65 | 21.9% |
+| Groningen | 68 | 21.4% |
+
+Each time, 88.9% are infected in the end. From a corner of the country, the virus needs only three days more.
+
+</details>
+
+**Only the south.** Let only the people within 60 kilometers of Tilburg have 50% fewer contacts, from day 20 on. Does it help the others?
+
+<details>
+<summary>The answer</summary>
+
+It helps the south a lot, and the others hardly.
+
+| Infected in the end | Without a plan | With this plan |
+|---|---|---|
+| The south | 88.8% | **44.6%** |
+| All others | 88.9% | **88.4%** |
+
+For the others, the busiest day comes 3 days later. On day 20, the virus had already left the south.
+
+</details>
+
+**With chance.** Let chance decide for every contagious person, every day: how many others do they infect, and are they still contagious tomorrow? You don't need the map for this. How often does the epidemic die out by itself, if you begin with 1 person? With 3? And with 10?
+
+<details>
+<summary>The answer</summary>
+
+With 1 person, it dies out in about **37%** of the runs. With 3 people, in about **5%**, and with 10, almost never.
+
+With 3 people, all three of them must be unlucky for the virus: 0.37 × 0.37 × 0.37 is about 0.05. So with 100 people, as in step 3, you can leave out chance at the start.
+
+</details>
+
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
+
+## Where this comes from
 
 - **The first patient:** [NL Times](https://nltimes.nl/2020/02/27/coronavirus-netherlands-first-positive-case-covid-19-reported), 27 February 2020. **Carnival:** the [Irish Times](https://www.irishtimes.com/news/world/europe/how-dutch-false-sense-of-security-helped-coronavirus-spread-1.4199027), 2020.
 - **2.4 others, and 6.5 days:** [Report 9](https://www.imperial.ac.uk/mrc-global-infectious-disease-analysis/disease-areas/covid-19/report-9-impact-of-npis-on-covid-19), Imperial College London (16 March 2020).

@@ -2,16 +2,14 @@
 
 **"One pill, three times a day." That's easy to forget. Why not take all three in the morning, and be done with it?**
 
-![Two charts of one day. With a pill every 8 hours, there are three low peaks. With three pills at once, there is one peak that is three times as high, but it is gone after 5 hours](pills.svg)
+![Two lines of one day. On the first one, there is a pill at 0, 8 and 16 hours. On the second one, all three pills are at 0 hours. How long do they work?](pills.svg)
 
-Your body gets the same amount of medicine. So what's the difference?
+Your body gets the same amount of medicine. So what's the difference? You find out with a real medicine, and then you see what happens if you forget a pill.
 
 - **Level:** 1, from about 13 years old
 - **Health:** how long a medicine stays in your body, and why a doctor tells you *when* to take it
 - **Java:** a power, a loop over a list, and a `while` loop
 - **You get:** two real medicines, and a chart
-
-Guess first: with three pills at once, does the medicine work three times as long as with one?
 
 **This is a calculation, and not advice.** Never change how you take a medicine because of a program. Ask a doctor or a pharmacist.
 
@@ -22,6 +20,8 @@ Amoxicillin is an **antibiotic**: it stops bacteria. If you have an infection of
 As soon as it's in your blood, your kidneys begin to take it out again. They don't take out the same *amount* every hour, but the same *part*. So the time in which half of it leaves is always the same. That is the **half-life**.
 
 For amoxicillin, the half-life is **61.3 minutes**. After about an hour, you have half. After two hours, a quarter.
+
+**Guess first:** you take three pills at once. How long do they work, compared with one pill: **just as long**, **one and a half times as long** or **three times as long**?
 
 ## Step 1: one pill
 
@@ -119,9 +119,9 @@ return time;
 | 3 pills | 4 h 42 min |
 | 8 pills | 6 h 8 min |
 
-Not three times as long, but only one and a half times.
+So three pills don't work three times as long, but only **one and a half times as long**.
 
-Do you see why? Two pills at once give you **one half-life more**. After 61 minutes, half of it is gone, and you are back at one pill. For every extra hour, you need twice as many pills!
+Do you see why? Two pills at once give you **one half-life more**. After 61 minutes, half of it is gone, and you are back at one pill. So for every extra hour, you need twice as many pills!
 
 </details>
 
@@ -205,34 +205,51 @@ The faster a medicine leaves your body, the worse it is to forget it.
 
 ## What it means for people
 
-So "three times a day" means: spread over the day. The people who make a medicine try to find one with a good half-life. Too short, and you must take it all the time. Too long, and it takes days before it's gone, also if it makes you ill.
+So "three times a day" means: spread over the day. The people who make a medicine look for a good half-life. If it's too short, you must take a pill all the time. If it's too long, it stays in your body for days, even if it makes you ill.
 
 And bacteria that survive too little medicine can become a problem for everybody. Read about that in [How do bacteria beat an antibiotic?](../../level-3/2_bacteria_that_beat_a_drug/bacteria_that_beat_a_drug.md)
 
 ## How sure is this?
 
+Remember: this is a calculation, and not advice.
+
+- **Exact:** how much is left after some time, if you know the half-life. And twice as much medicine always gives you one half-life more.
 - **From real sources:** the half-lives, and how adults usually take these two medicines.
 - **Our choice:** 62.5 milligrams as "enough". In real life, it's different for every kind of bacterium, and doctors measure it in the blood and not in the whole body.
-- **Left out:** a pill needs one or two hours to get into your blood, and not all of it gets there. So the real peak is lower, later and rounder. Azithromycin also hides in your cells, so there is much less of it in your blood than you would think.
-- **Not everybody is the same.** Small children, old people and people with ill kidneys have other half-lives. That's why they get another dose.
+
+**Left out:**
+
+- The way into your blood. A pill needs one or two hours for that, and not all of it gets there. So the real peak is lower, later and rounder.
+- The place in your body. Azithromycin hides in your cells, so there is much less of it in your blood than you would think.
+- The differences between people. Small children, old people and people with ill kidneys have other half-lives. That's why they get another dose.
+
+So for a real patient, the hours and minutes are different. What you can trust is the difference between the two plans.
 
 ## Extra challenges
 
-- **Every 6 hours.** Take 28 pills in a week instead of 21. In which part of the time is there enough?
-- **Slow kidneys.** Suppose that somebody's kidneys work half as fast. How long does one pill of amoxicillin work?
-- **Coffee at night.** Caffeine also has a half-life. When should you drink your last cup? Find out in [Is your coffee still awake when you go to bed?](https://jquanta.dev/biology/docs/caffeine_at_night.html), in JQuanta Biology.
+**Every 6 hours.** Take 28 pills in a week instead of 21. In which part of the time is there enough?
 
 <details>
-<summary>Some answers</summary>
+<summary>The answer</summary>
 
-- **Every 6 hours:** 52% of the time.
-- **Slow kidneys:** 6 hours and 8 minutes, twice as long. The same as with eight pills at once!
+**52%** of the time, instead of 39%. One pill works for about 3 hours, and now you take it every 6 hours.
 
 </details>
 
-Finished, or really stuck? There is a solution as well. Ask your parent or teacher: [this is where they find it](https://github.com/jquanta/jquanta-health#for-parents-and-teachers).
+**Slow kidneys.** Suppose that somebody's kidneys work half as fast. How long does one pill of amoxicillin work?
 
-## Where the numbers come from
+<details>
+<summary>The answer</summary>
+
+6 hours and 8 minutes, twice as long. That is the same as with eight pills at once!
+
+</details>
+
+**Coffee at night.** Caffeine also has a half-life. When should you drink your last cup? Find out in [Is your coffee still awake when you go to bed?](https://jquanta.dev/biology/docs/caffeine_at_night.html), in JQuanta Biology.
+
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
+
+## Where this comes from
 
 - **Amoxicillin:** the [half-life of 61.3 minutes, and when the peak comes](https://www.wikidoc.org/index.php/Amoxicillin_clinical_pharmacology), and [500 mg every 8 hours](https://www.drugs.com/dosage/amoxicillin.html).
 - **Azithromycin:** the [half-life of 68 hours](https://www.wikidoc.org/index.php/Azithromycin_clinical_pharmacology), and [500 mg a day for 3 days](https://www.drugs.com/dosage/azithromycin.html).

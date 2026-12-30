@@ -4,7 +4,7 @@
 
 ![Hospital A is close to your home, but on the other side of the water, without a bridge. Hospital B is farther away on your own side](two_hospitals.svg)
 
-In intensive care, machines and people watch every breath of a patient, day and night. Not every hospital can do that. So the question is: how far is it from where *you* live?
+In intensive care, machines and people watch every breath of a patient, day and night. Not every hospital can do that. So the question is: how far is it from where *you* live? You find that out, and then you close a hospital and see who has to drive longer.
 
 - **Level:** 2, from about 15 years old
 - **Health:** how far people are from help, what a hospital does for its area, and what happens if it's full
@@ -13,8 +13,6 @@ In intensive care, machines and people watch every breath of a patient, day and 
 
 It helps if you did [Where do you put five ambulance stations?](../3_ambulance_stations/ambulance_stations.md) first. There, *you* chose the places. Here, they are already there.
 
-Guess first: which part of the people in the Netherlands lives within 15 minutes?
-
 ## The science: every hospital has an area
 
 If everybody goes to the nearest hospital, you can color the map: each hospital gets its own area. Scientists call that a **catchment area**, like the land that a river gets its water from.
@@ -22,6 +20,8 @@ If everybody goes to the nearest hospital, you can color the map: each hospital 
 There is no free list of all places with intensive care. So we use the 76 hospitals with an emergency department that is open day and night. All of them say that they can reach a doctor for intensive care at any time.
 
 An ambulance doesn't fly. It drives over land, and over the water only where there is a bridge, a dam or a tunnel. `COUNTRY.overLand(from, square)` knows that way. Like in the exercise with the stations, we calculate with 60 kilometers per hour.
+
+**Guess first:** how many of all people in the Netherlands live within 15 minutes of such a hospital: **half of them**, **three quarters** or **9 of 10**?
 
 ## Step 1: your own home
 
@@ -63,7 +63,7 @@ From the Dam, it's OLVG Oost, **2.5 minutes** away. From Cadzand, it's Terneuzen
 <details>
 <summary>The answer</summary>
 
-**91.1%** of the people live within 15 minutes, and **99.7%** within 30.
+**91.1%** of the people live within 15 minutes, so about **9 of 10**. And **99.7%** live within 30.
 
 The longest drive is from **Urk**, about 40 minutes to Zwolle. Urk was an island until 1939.
 
@@ -74,7 +74,7 @@ And 23,885 people aren't in this answer at all. They live on an island without a
 ## Step 3: who belongs to which hospital?
 
 1. Finish the method `peopleOf`: how many people live in the area of every hospital?
-2. Which area has the most people? Which one has the fewest? Guess first: a city, or the countryside?
+2. Which area has the most people? Which one has the fewest? What do you think: is it in a city, or in the countryside?
 3. Show the areas with `areaMap(plan).show()`.
 
 <details>
@@ -96,7 +96,7 @@ And 23,885 people aren't in this answer at all. They live on an island without a
 
 The most is **HMC Westeinde** in The Hague, with 454,020 people. The fewest is the **Anna Ziekenhuis** in Geldrop, with 94,155. Eindhoven, with two other hospitals, is right next to it.
 
-So a large area doesn't have to be a busy one.
+So the largest numbers of people, and the smallest, are both in or near a city. A large area on the map doesn't have to be a busy one.
 
 </details>
 
@@ -132,10 +132,10 @@ So which hospital do we need the most? That depends on your question. Den Helder
 
 In March 2020, the first wave of COVID-19 hit the province of Noord-Brabant. The hospitals there filled up in days. So ambulances and helicopters brought patients to the other side of the country.
 
-Before COVID-19, there were 1150 beds in intensive care. If we spread them evenly over our 76 hospitals, each has 15. Suppose that all beds are free, and that all patients come from Tilburg.
+Before COVID-19, there were 1,150 beds in intensive care. If we spread them evenly over our 76 hospitals, each has 15. Suppose that all beds are free, and that all patients come from Tilburg.
 
 1. Finish the method `bedFor`. The first 15 patients stay in Tilburg. Number 16 goes to the next hospital, and so on.
-2. Where do patients 1, 16, 100, 300, 600 and 1000 go? How far is it?
+2. Where do patients 1, 16, 100, 300, 600 and 1,000 go? How far is it?
 
 <details>
 <summary>Hint</summary>
@@ -154,38 +154,72 @@ Sort the hospitals by their distance from the town. Then the patient's number, d
 | 100 | Gorinchem | 35 km |
 | 300 | Nijmegen | 61 km |
 | 600 | Leiden | 83 km |
-| 1000 | Den Helder | 163 km |
+| 1,000 | Den Helder | 163 km |
 
 And patient 1140 goes to Scheemda, close to Germany, 225 kilometers from home. The next one has nowhere to go.
 
 </details>
 
-In real life, it was worse: most beds were *not* free, because there are always other patients. So the country started one center that knew all free beds, and that moved patients by ambulance and by helicopter. Some went to Germany.
+In real life, it was worse: most beds were *not* free, because there are always other patients. So the country started one center that knew where every free bed was, and that sent patients there by ambulance and by helicopter. Some went to Germany.
 
 ## What it means for people
 
 Every country has to choose: many small hospitals that are close by, or a few large ones that are farther away. A large hospital sees more patients with the same rare illness, so its doctors get better at it. But the way there is longer.
 
-In the Netherlands, there is a rule for the second half of that. A hospital that is needed to get everybody to an emergency department **within 45 minutes** can't just close it. RIVM, the Dutch institute for public health, calculates that every year, much like you did.
+In the Netherlands, there is a rule for the way there. If people need a hospital to get to an emergency department **within 45 minutes**, it can't just close that department. RIVM, the Dutch institute for public health, calculates that every year, much like you did.
 
 ## How sure is this?
 
-- **From real sources:** the hospitals, the people, and the 1150 beds.
+- **Exact:** which hospital is the nearest, over our way over land.
+- **From real sources:** the hospitals, the people, and the 1,150 beds.
 - **Our choice:** 60 kilometers per hour everywhere, and the same number of beds in every hospital. A large hospital has many more than a small one.
-- **Is it good enough?** RIVM calculated the same with all real roads: by car, 99.4% of the people are at such a hospital within 30 minutes, and 100,835 people are not. With our straight ways and one speed, we found 99.7%, without the islands. That's close!
-- **Not the same as the 45 minutes:** we only count the drive to the hospital. RIVM also counts the time until the ambulance is with you and leaves again, and it knows all streets. It finds that about 56,000 people, 0.3%, can't be there in time.
-- **Left out:** hospitals in Belgium and Germany, traffic jams, and the choice of the ambulance team. With a very bad injury, they drive past the nearest hospital, to one that is specialized in it.
-- **The place of a hospital** is the middle of its postcode area. It can be a kilometer off.
+- **Checked:** RIVM calculated the same with all real roads. By car, 99.4% of the people are at such a hospital within 30 minutes, and 100,835 people are not. With our straight ways and one speed, we found 99.7%, without the islands. That's close!
+
+**Left out:**
+
+- The time before the drive. We only count the way to the hospital. For the rule of 45 minutes, RIVM also counts the time until the ambulance is with you and leaves again. It finds that about 56,000 people, 0.3%, can't be there in time.
+- Hospitals in Belgium and Germany, and traffic jams.
+- The choice of the ambulance team. With a very bad injury, they drive past the nearest hospital, to one that is specialized in it.
+- The exact address. A hospital is in the middle of its postcode area here, and that can be a kilometer off.
+
+So for one home, the answer can be some minutes wrong. For the whole country, it's close.
 
 ## Extra challenges
 
-- **A new hospital.** Where would you build number 77, so that the most people come within 15 minutes?
-- **At night.** Make the ambulance faster, 80 kilometers per hour. How many people are within 15 minutes now?
-- **From another town.** Let all patients of step 5 come from Groningen. Where does number 600 go?
+**A new hospital.** Where would you build number 77, so that the most people come within 15 minutes?
 
-Finished, or really stuck? There is a solution as well. Ask your parent or teacher: [this is where they find it](https://github.com/jquanta/jquanta-health#for-parents-and-teachers).
+<details>
+<summary>The answer</summary>
 
-## Where the numbers come from
+In Flevoland, about 4 kilometers northwest of the village of Biddinghuizen, at 52.481 north and 5.648 east. Then **127,620** people more live within 15 minutes, and the 91.1% becomes 91.9%.
+
+Funny: nobody lives in that square. It lies between Lelystad, Dronten and Biddinghuizen, close enough to all three. If you build it in one of those towns, you reach fewer people: 89,520 more from Lelystad, for example.
+
+Is your program slow? A way over land is never shorter than a straight line. So first count the people in a circle around every square, which is quick. Then look for the way over land only for the best circles.
+
+</details>
+
+**At night.** The roads are empty, and the ambulance drives 80 kilometers per hour. How many people are within 15 minutes now?
+
+<details>
+<summary>The answer</summary>
+
+**97.3%** instead of 91.1%. You don't have to calculate every way again: 15 minutes at 80 kilometers per hour is as far as 20 minutes at 60.
+
+</details>
+
+**From another town.** Let all patients of step 5 come from Groningen. Where does number 600 go?
+
+<details>
+<summary>The answer</summary>
+
+To the Zaans Medisch Centrum in Zaandam, **167 kilometers** away. From Tilburg, it was only 83. Tilburg has many hospitals around it, and Groningen is in a corner of the country.
+
+</details>
+
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
+
+## Where this comes from
 
 - **The hospitals:** RIVM, [the places with an emergency department in 2026](https://www.vzinfo.nl/acute-zorg/regionaal/seh), in Dutch.
 - **The 45 minutes, the 30 minutes, and the people who live farther away:** RIVM, [the yearly calculation](https://www.vzinfo.nl/acute-zorg/regionaal/seh), in Dutch.

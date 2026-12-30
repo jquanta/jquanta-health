@@ -187,8 +187,6 @@ villages and towns</a>, and the way over land</li>
 long way around Africa</a> in JQuanta Geography first. There, a ship has
 to go around the land. Here, an ambulance has to go around the
 water.</p>
-<p>Guess first: how many of the 387,220 people can you reach in time
-with five stations? Half of them, or nearly all?</p>
 <h2 id="the-science-twelve-minutes">The science: twelve minutes</h2>
 <p>In the Netherlands, an ambulance should be with somebody in great
 danger within 15 minutes. The phone call and getting into the ambulance
@@ -202,6 +200,10 @@ squares.</p>
 <p>Our ambulance drives <strong>60 kilometers per hour</strong>, on
 average, with its siren on. That&#39;s easy to calculate with: one kilometer
 a minute.</p>
+<p><strong>Guess first:</strong> you build one station in every part of
+Zeeland. How many of the 387,220 people can an ambulance reach in time:
+<strong>about half</strong>, <strong>about 4 of 5</strong> or
+<strong>nearly all</strong>?</p>
 <h2 id="step-1-choose-five-places">Step 1: choose five places</h2>
 <p>Open
 <code>exercises/src/main/java/jquanta/health/exercises/level2/AmbulanceStations.java</code>
@@ -322,10 +324,10 @@ square:</p>
 <li><strong>5.7 kilometers</strong> in a straight line, and <strong>43.7
 kilometers</strong> over land. That&#39;s 44 minutes instead of 6.</li>
 <li><div class="sourceCode" id="cb7"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="cf">return</span> ZEELAND<span class="op">.</span><span class="fu">overLand</span><span class="op">(</span>station<span class="op">.</span><span class="fu">place</span><span class="op">(),</span> home<span class="op">);</span></span></code></pre></div></li>
-<li><strong>79.6%</strong>. That&#39;s only a bit less than in step 2,
-because our five stations are spread over all parts of Zeeland. With one
-station in Vlissingen, the water takes away many more people: from
-117,775 to 106,770.</li>
+<li><strong>79.6%</strong>, so <strong>about 4 of 5</strong>. That&#39;s
+only a bit less than in step 2, because our five stations are spread
+over all parts of Zeeland. With one station in Vlissingen, the water
+takes away many more people: from 117,775 to 106,770.</li>
 <li>On the island of Tholen, in the east. The longest drive is 33
 minutes. Zierikzee and Goes look close, but the water is in
 between.</li>
@@ -401,7 +403,9 @@ side.</p>
 <p>A map like this is called a <strong>Voronoi diagram</strong>. In
 1854, the doctor John Snow made something like it in London, for water
 pumps. Most people who died of cholera lived closer to one pump than to
-all others. So the water of that pump made them ill.</p>
+all others. That was one of his clues that the illness came from its
+water. You can find it yourself in <a href="../../level-1/1_which_pump/which_pump.html">Which pump made these
+people ill?</a></p>
 <h2 id="step-5-let-the-computer-choose">Step 5: let the computer
 choose</h2>
 <p>There are 132 villages and towns. That gives more than 300 million
@@ -575,8 +579,8 @@ you which one is fair. People have to choose that.</p>
 
 <h2 id="what-it-means-for-people">What it means for people</h2>
 <p>This isn&#39;t only about ambulances. A fire station, a school, a
-pharmacy, a pond for the fire engine: somebody has to choose where it
-comes, and somebody else lives far away from it.</p>
+pharmacy: somebody has to choose where it comes, and somebody else lives
+far away from it.</p>
 <p>A rule such as &quot;97% in time&quot; sounds good. But it also says: 3 out of
 100 people may be too late. In a country, these are often the same
 people, in the places where few people live. That&#39;s why it is good to
@@ -588,66 +592,129 @@ Netherlands, people who learned how to help get a message on their phone
 if somebody nearby needs them.</p>
 <h2 id="how-sure-is-this">How sure is this?</h2>
 <ul>
+<li><strong>Exact:</strong> which of your plans is better, for the
+people and the ways in this exercise.</li>
 <li><strong>From real sources:</strong> the people in every square on 1
 January 2023, the villages and towns, the rule of 12 minutes, and the
 97%.</li>
 <li><strong>Our choice:</strong> 60 kilometers per hour over our way
 over land. A real road has bends, so the ambulance itself drives faster
 than that. It matters a lot: with 50 kilometers per hour, our five
-stations get to 71.5% of the people, and with 70 to 83.9%. So don&#39;t
-trust the last digit. The order of the plans is what you can learn
-from.</li>
-<li><strong>Left out:</strong>
-<ul>
-<li><strong>The streets.</strong> From square to square, Breskens is 44
-kilometers from Vlissingen. A route planner says about 62
-kilometers.</li>
-<li><strong>Ambulances that are busy.</strong> One station can have
-several ambulances, and in 2024 Zeeland had 37 of them. If they are all
-on their way, the next one has to come from farther away.</li>
-<li><strong>The neighbors.</strong> Near the border, an ambulance can
-also come from Brabant or from Belgium.</li>
-<li><strong>Lonely houses.</strong> If fewer than five people live in a
-square, CBS keeps the number secret, and here it counts as 0. These are
-the people who often live the farthest away.</li>
-</ul></li>
+stations get to 71.5% of the people, and with 70 to 83.9%.</li>
 </ul>
+<p><strong>Left out:</strong></p>
+<ul>
+<li>The streets. From square to square, Breskens is 44 kilometers from
+Vlissingen. A route planner says about 62 kilometers.</li>
+<li>Ambulances that are busy. One station can have several ambulances,
+and in 2024 Zeeland had 37 of them. If they are all on their way, the
+next one has to come from farther away.</li>
+<li>The neighbors. Near the border, an ambulance can also come from
+Brabant or from Belgium.</li>
+<li>Lonely houses. If fewer than five people live in a square, CBS keeps
+the number secret, and here it counts as 0. These are the people who
+often live the farthest away.</li>
+</ul>
+<p>So the percentages can be quite wrong. What you can learn from is the
+order of the plans.</p>
 <h2 id="extra-challenges">Extra challenges</h2>
-<ul>
-<li><strong>How many stations?</strong> Go on with <code>greedy</code>,
+<p><strong>How many stations?</strong> Go on with <code>greedy</code>,
 for 6, 7, 8 stations and more. How many do you need for more than 97% of
-the people? Then look up how many the real Zeeland has.</li>
-<li><strong>Eight minutes.</strong> If somebody&#39;s heart stops, every
-minute counts. Which part of the people do you reach in 8 minutes? And
-with ten stations?</li>
-<li><strong>A new bridge.</strong> Add a line to
-<code>bridges_zeeland.csv</code>: a bridge from Vlissingen to Breskens.
-How much does it help? Does the greedy plan change?</li>
-<li><strong>Your own service.</strong> Choose the best places for three
-swimming pools, or two hospitals. What would you take as the score?</li>
-</ul>
+the people? Then look up how many the real Zeeland has.</p>
 <details>
-<summary>Some answers</summary>
+<summary>The answer</summary>
 
-<ul>
-<li><strong>How many stations?</strong> With 9, you get to 97.0%, just a
-bit too few. With <strong>10</strong>, it&#39;s 98.0%. In 2024, the real
-Zeeland had 10 stations too. That&#39;s partly luck, because the speed was
-our choice.</li>
-<li><strong>Eight minutes:</strong> 62.9% with our five stations. With
-ten stations, chosen for 8 minutes, it&#39;s 90.5%.</li>
-<li><strong>A new bridge:</strong> the greedy plan keeps the same five
-places, and still 86.7% of the people are in time. Only the longest
-drive gets shorter, from 39 to 35 minutes. An expensive bridge helps
-many people on their way to work, but for ambulances, a sixth station
-helps more: that gives 92.6%.</li>
-</ul>
+<table>
+<thead>
+<tr>
+<th>Stations</th>
+<th>People in time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6</td>
+<td>92.6%</td>
+</tr>
+<tr>
+<td>7</td>
+<td>94.6%</td>
+</tr>
+<tr>
+<td>8</td>
+<td>95.9%</td>
+</tr>
+<tr>
+<td>9</td>
+<td>97.0%</td>
+</tr>
+<tr>
+<td>10</td>
+<td>98.0%</td>
+</tr>
+<tr>
+<td>11</td>
+<td>98.8%</td>
+</tr>
+<tr>
+<td>12</td>
+<td>99.2%</td>
+</tr>
+</tbody>
+</table>
+<p>With 9, you are just below 97%, so you need <strong>10</strong>. In
+2024, the real Zeeland had 10 stations too. That&#39;s partly luck, because
+the speed was our choice.</p>
+<p>Every new station helps fewer people than the one before.</p>
 </details>
 
-<p>Finished, or really stuck? There is a solution as well. Ask your
-parent or teacher: <a href="https://github.com/jquanta/jquanta-health#for-parents-and-teachers">this
-is where they find it</a>.</p>
-<h2 id="where-the-numbers-come-from">Where the numbers come from</h2>
+<p><strong>Eight minutes.</strong> If somebody&#39;s heart stops, every
+minute counts. Which part of the people do you reach in 8 minutes? And
+with ten stations?</p>
+<details>
+<summary>The answer</summary>
+
+<p>62.9% with our five stations. With ten stations, chosen for 8
+minutes, it&#39;s 90.5%.</p>
+</details>
+
+<p><strong>A new bridge.</strong> Add a line to
+<code>bridges_zeeland.csv</code>: a bridge from Vlissingen to Breskens.
+How much does it help? Does the greedy plan change?</p>
+<details>
+<summary>The answer</summary>
+
+<p>The greedy plan keeps the same five places, and still 86.7% of the
+people are in time. Only the longest drive gets shorter, from 39 to 35
+minutes.</p>
+<p>Such a bridge would help many people on their way to work. But for
+ambulances, a sixth station helps more: that gives 92.6%.</p>
+</details>
+
+<p><strong>Your own service.</strong> Choose the best places for three
+swimming pools, or for two hospitals. What do you take as the score?</p>
+<details>
+<summary>The answer</summary>
+
+<p>There is no single right answer: it depends on your score. We used
+<code>improve(greedy(...), ...)</code>.</p>
+<ul>
+<li><strong>Three swimming pools, with the shortest average:</strong>
+Middelburg, Terneuzen and Kloetinge. The average drive is 11.1 minutes,
+and the longest is 49.</li>
+<li><strong>Two hospitals, with the shortest average:</strong> Lewedorp
+and Terneuzen. The average is 15.7 minutes, and the longest is 53.</li>
+<li><strong>Two hospitals, and nobody too far away:</strong> Hoek and
+Anna Jacobapolder. The average is 21.0 minutes, and the longest is
+40.</li>
+</ul>
+<p>Look at the two plans for the hospitals. If nobody may be too far
+away, the average drive gets a lot longer.</p>
+</details>
+
+<p>Finished, or really stuck? There is a solution as well, on the branch
+<code>solutions</code>. Ask your parent or teacher.</p>
+<h2 id="where-this-comes-from">Where this comes from</h2>
 <ul>
 <li><strong>The people in the squares, and the outline of
 Zeeland:</strong> <a href="https://www.cbs.nl/nl-nl/dossier/nederland-regionaal/geografische-data/kaart-van-500-meter-bij-500-meter-met-statistieken">Statistics
