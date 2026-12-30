@@ -77,6 +77,11 @@ public class AmbulanceStations {
         List<ServicePoint> eightMinutes = greedy(10, stations -> peopleWithin(eight, stations));
         System.out.println("In 8 minutes: " + percent(peopleWithin(eight, BY_HAND)) + ", the best ten "
                 + percent(peopleWithin(eight, eightMinutes)));
+        ToDoubleFunction<List<ServicePoint>> average = stations -> -averageTime(stations).si;
+        print("Three swimming pools", improve(greedy(3, average), average));
+        ToDoubleFunction<List<ServicePoint>> longest = stations -> -longestTime(stations).si;
+        print("Two hospitals", improve(greedy(2, longest), longest));
+        print("Two hospitals, the shortest average", improve(greedy(2, average), average));
     }
 
     /** The villages and towns with these names. */

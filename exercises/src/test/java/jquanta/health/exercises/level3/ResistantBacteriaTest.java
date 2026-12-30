@@ -60,4 +60,45 @@ class ResistantBacteriaTest {
         assertEquals(8192, FULL / Math.pow(2, 14));
         assertEquals(28, daysUntilGone());
     }
+
+    @Test
+    void threeDrugs() {
+        // With two drugs, it gives the same as step 4
+        assertEquals(395_000, 1 / chanceOfResistanceToAll(Drug.STREPTOMYCIN.chance, Drug.ISONIAZID.chance), 500);
+        assertEquals(97e12, 1 / chanceOfResistanceToAll(Drug.STREPTOMYCIN.chance, Drug.ISONIAZID.chance, Drug.RIFAMPICIN.chance),
+                0.5e12);
+    }
+
+    @Test
+    void forgottenWeeks() {
+        course(1, 1, 1_280, 31_000, 500);
+        course(2, 2, 10, 3_900_000, 50_000);
+        course(2, 3, 1_280, 31_000, 500);
+        course(2, 4, 163_840, 240, 5);
+        assertEquals(0.08, 10.0 / 128, 0.005);
+    }
+
+    private static void course(int first, int last, double resistant, double patients, double precision) {
+        Course course = forget(first, last);
+        assertEquals(resistant, course.mostResistant(), 0.5);
+        assertEquals(patients, 1 / course.chanceOfBoth(), precision);
+    }
+
+    @Test
+    void thePriceOfResistance() {
+        assertEquals(67, daysUntilRare(0.9));
+    }
+
+    @Test
+    void stairsOrACliff() {
+        double one = Drug.STREPTOMYCIN.chance;
+        double[] stairs = {0.96, 0.94, 0.93};
+        double[] cliff = {3.4e5, 6.4e11, 1.4e18};
+        double[] atOnce = {1 / chanceOfResistanceToAll(one, one), 1 / chanceOfResistanceToAll(one, one, one),
+                1 / chanceOfResistanceToAll(one, one, one, one)};
+        for (int i = 0; i < 3; i++) {
+            assertEquals(stairs[i], Math.pow(chanceOfResistance(Drug.STREPTOMYCIN), i + 2), 0.005);
+            assertEquals(cliff[i], atOnce[i], 0.05 * cliff[i]);
+        }
+    }
 }

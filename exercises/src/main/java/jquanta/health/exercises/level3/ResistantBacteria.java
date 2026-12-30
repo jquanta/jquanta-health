@@ -2,6 +2,7 @@ package jquanta.health.exercises.level3;
 
 import jquanta.common.charts.SimpleChart;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
 
@@ -88,6 +89,93 @@ public class ResistantBacteria {
         // Step 5
         double left = FULL / Math.pow(2, 14);
         System.out.printf("After 14 days: %.0f left. Fewer than 1 after %d days%n", left, daysUntilGone());
+
+        // Extra challenges
+        double three = chanceOfResistanceToAll(Drug.STREPTOMYCIN.chance, Drug.ISONIAZID.chance, Drug.RIFAMPICIN.chance);
+        System.out.printf("Three drugs: 1 in %,.0f patients%n", 1 / three);
+        for (int[] forgotten : new int[][] {{1, 1}, {2, 2}, {2, 3}, {2, 4}}) {
+            Course course = forget(forgotten[0], forgotten[1]);
+            System.out.printf("Forgotten in week %d to %d: at most %,.0f resistant to one drug, to both in 1 of %,.0f patients%n",
+                    forgotten[0], forgotten[1], course.mostResistant(), 1 / course.chanceOfBoth());
+        }
+        System.out.println("Only 1% resistant after " + daysUntilRare(0.9) + " days");
+        for (int steps = 2; steps <= 4; steps++) {
+            double[] mutations = new double[steps];
+            Arrays.fill(mutations, Drug.STREPTOMYCIN.chance);
+            System.out.printf("%d mutations: on stairs %.0f%%, at once 1 in %.2g%n", steps,
+                    100 * Math.pow(chanceOfResistance(Drug.STREPTOMYCIN), steps), 1 / chanceOfResistanceToAll(mutations));
+        }
+    }
+
+    /**
+     * Extra challenge: the chance that somewhere in the lung is a bacterium with all these mutations, before the drugs start. There
+     * is one group for every combination of mutations. In the number of a group, bit i is 1 if it has mutation i.
+     */
+    static double chanceOfResistanceToAll(double... chances) {
+        int all = (1 << chances.length) - 1;
+        double[] groups = new double[all + 1];
+        groups[0] = 1;
+        double sum = 0;
+        for (int division = 0; division < DIVISIONS; division++) {
+            double[] next = new double[all + 1];
+            for (int group = 0; group < all; group++) {
+                next[group] += 2 * groups[group];
+                for (int i = 0; i < chances.length; i++) {
+                    if ((group >> i & 1) == 0) {
+                        double mutations = groups[group] * chances[i];
+                        if ((group | 1 << i) == all) {
+                            sum += mutations;
+                        } else {
+                            next[group | 1 << i] += mutations;
+                        }
+                    }
+                }
+            }
+            groups = next;
+        }
+        // The average number of times that it happens. For something so rare, that is the chance
+        return sum;
+    }
+
+    /** What happened in 28 days with two drugs. */
+    record Course(double mostResistant, double chanceOfBoth) {
+    }
+
+    /** Extra challenge: a patient takes two drugs, and forgets the second one from the first to the last of these weeks. */
+    static Course forget(int firstWeek, int lastWeek) {
+        double sensitive = FULL;
+        double toFirst = 10;
+        double toSecond = 10;
+        double most = toFirst;
+        double both = 0;
+        for (int day = 0; day < 28; day++) {
+            int week = day / 7 + 1;
+            boolean onlyFirst = week >= firstWeek && week <= lastWeek;
+            sensitive /= 2;
+            toSecond /= 2;
+            if (onlyFirst) {
+                // These bacteria divide, so they can get the other mutation too
+                both += toFirst * Drug.ISONIAZID.chance;
+                toFirst *= 2;
+            } else {
+                toFirst /= 2;
+            }
+            most = Math.max(most, toFirst);
+        }
+        return new Course(most, both);
+    }
+
+    /** Extra challenge: half of the bacteria are resistant, and they divide less often. After how many days is it only 1%? */
+    static int daysUntilRare(double divisionsPerDay) {
+        double sensitive = 1;
+        double resistant = 1;
+        int days = 0;
+        while (resistant / (sensitive + resistant) > 0.01) {
+            sensitive *= 2;
+            resistant *= Math.pow(2, divisionsPerDay);
+            days++;
+        }
+        return days;
     }
 
     /** From one bacterium that is not resistant to a full lung. */

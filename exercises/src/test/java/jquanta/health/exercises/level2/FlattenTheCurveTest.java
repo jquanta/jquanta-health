@@ -4,7 +4,9 @@ import static jquanta.health.exercises.level2.FlattenTheCurve.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 import jquanta.health.exercises.level2.FlattenTheCurve.Day;
+import java.util.ArrayList;
 import java.util.List;
+import org.djunits.quantity.Duration;
 import org.junit.jupiter.api.Test;
 
 class FlattenTheCurveTest {
@@ -68,5 +70,36 @@ class FlattenTheCurveTest {
         assertEquals(59_200, mostBeds(days), 50);
         assertEquals(133, busiestDay(days));
         assertEquals(88, 100 * infected(days), 0.5);
+    }
+
+    @Test
+    void longerInBed() {
+        List<Day> days = epidemic(300, (day, today) -> today.next(1, INFECTS, new Duration(20, Duration.Unit.day)));
+        assertEquals(92_700, mostBeds(days), 50);
+        assertEquals(62, busiestDay(days));
+        assertEquals(1.5, mostBeds(days) / mostBeds(withFewerContacts(0)), 0.05);
+    }
+
+    @Test
+    void onAndOffForTwoYears() {
+        List<Integer> starts = new ArrayList<>();
+        List<Day> days = onAndOff(730, starts);
+        assertEquals(List.of(23, 117, 207, 296, 381, 467, 551, 633, 715), starts);
+        assertEquals(1_118, mostBeds(days), 0.5);
+        assertEquals(14, 100 * infected(days), 0.5);
+    }
+
+    @Test
+    void aVaccine() {
+        assertEquals(127, firstDayBackToNormal());
+        assertEquals(4_400_000, (127 - 83) * 100_000);
+        assertEquals(1_118, mostBeds(withVaccine(127)), 0.5);
+        assertEquals(2_600, mostBeds(withVaccine(120)), 50);
+        assertEquals(183, busiestDay(withVaccine(120)));
+    }
+
+    @Test
+    void flu() {
+        assertEquals(43, 100 * infected(epidemic(3000, (day, today) -> today.next(1, 1.3, IN_INTENSIVE_CARE))), 0.5);
     }
 }

@@ -1,8 +1,10 @@
 # How do bacteria beat an antibiotic?
 
-**In 1947, doctors gave a new drug to patients with tuberculosis. At first, many of them got better. But in 35 of 41 patients, the bacteria became resistant: the drug stopped working. What had happened inside them?**
+**In 1947, doctors gave a new drug to patients with tuberculosis. At first, many of them got better. But in 35 of 41 patients, the bacteria became resistant: the drug didn't work on them anymore. What had happened inside these patients?**
 
-![Before the drug, one of 36 bacteria is resistant. When you feel better, only a few are left. Later, there are many again, and all of them are resistant](resistance.svg)
+![Before the drug, there are many bacteria, with a question mark. When you feel better, only a few are left, and some of them are resistant. Later, there are many again, and all of them are resistant](resistance.svg)
+
+Today, a patient with tuberculosis gets four drugs at the same time. Why not one good one? You find that out with a program that follows more than a hundred million bacteria.
 
 - **Level:** 3, from about 17 years old
 - **Health:** mutations, natural selection and resistance to antibiotics
@@ -10,8 +12,6 @@
 - **You get:** an empty file. You design the program yourself
 
 It helps if you did [A billion bacteria](https://jquanta.dev/biology/docs/a_billion_bacteria.html) and [The peppered moth](https://jquanta.dev/biology/docs/the_peppered_moth.html) first, both in JQuanta Biology.
-
-Guess first: today, a patient with tuberculosis gets four drugs at the same time. Why not one good one?
 
 ## The science: a rare mistake
 
@@ -28,6 +28,8 @@ For TB, scientists measured how often that happens at one division:
 | Rifampicin | 2.25 × 10⁻¹⁰ |
 
 So for streptomycin, that is once in 34 million divisions. That sounds like never.
+
+**Guess first:** when does the first resistant bacterium appear in a patient: mostly **before the drug**, **while the patient takes it** or **after the patient stops too early**?
 
 ## Step 1: before the drug
 
@@ -73,7 +75,7 @@ Run it more often, and sometimes you get hundreds. Then the mutation came early,
 
 </details>
 
-So the resistant bacteria are there already, before the drug. They didn't learn anything from it. In 1943, Salvador Luria and Max Delbrück proved this for bacteria and a virus that attacks them, with the same jumping numbers that you see here. They shared a Nobel Prize in 1969.
+So the resistant bacteria are there already, **before the drug**. They didn't learn anything from it. In 1943, Salvador Luria and Max Delbrück proved this for bacteria and a virus that attacks them, with the same jumping numbers that you see here. They shared a Nobel Prize in 1969.
 
 ## Step 2: one drug
 
@@ -144,7 +146,7 @@ Rifampicin looks good, but with millions of patients, 3% is still a lot. So use 
 <details>
 <summary>Hint for question 1</summary>
 
-After the first drug has failed, the lung is full again, and all bacteria are resistant to that drug. They grew from a few. So for the second drug, you are back at step 1.
+After the first drug has failed, there are as many bacteria as before, and all of them are resistant to that drug. They grew from a few. So for the second drug, you are back at step 1.
 
 </details>
 
@@ -162,7 +164,7 @@ A bacterium needs two rare mistakes. If both have to happen at the same division
 
 </details>
 
-That estimate is much too good. What did it forget?
+That estimate is much too good to be true. What did it forget?
 
 <details>
 <summary>Hint</summary>
@@ -201,7 +203,7 @@ A patient without any resistant bacteria feels fine after 14 days, and stops. Ho
 <details>
 <summary>The answer</summary>
 
-**8192** are left after 14 days. If they divide once a day, the lung is full again after 14 more days.
+**8,192** are left after 14 days. If they divide once a day, there are as many as before after 14 more days.
 
 It takes **28 days** until there is less than one.
 
@@ -224,23 +226,77 @@ But for many ordinary infections, it's different. There, your own body does a la
 
 ## How sure is this?
 
-- **Measured:** the chances of a mutation, in a laboratory. And the 35 of 41 patients.
+- **Exact:** the chances, if the bacteria divide the way we chose.
+- **Measured:** the chance of a mutation, in a laboratory. And the 35 of 41 patients.
+- **By chance:** how many resistant bacteria one patient has.
 - **Our choice:** 27 divisions from one bacterium, half of the bacteria that die in a day, and one division a day. Real TB bacteria divide every 18 to 24 hours if everything is perfect. In a patient, many die, and many wait.
-- **Too fast:** in your program, the resistant bacteria take over in about 12 days. In the trial, it took about 45 days for half of the patients. That fits with bacteria that grow more slowly in a lung than in our program.
-- **Left out:** the defense of your own body. And a mutation often has a price: many resistant bacteria grow a bit more slowly when there is no drug.
+
+**Left out:**
+
+- The defense of your own body.
+- Bacteria that hardly divide. Most drugs hardly hurt them, so a real treatment takes months.
+- The price of a mutation: many resistant bacteria grow a bit more slowly when there is no drug.
+
+In your program, everything goes too fast: the resistant bacteria take over in about 12 days. In the trial, it took about 45 days for half of the patients. So don't trust the days. Trust that the resistant bacteria were there first, and that two drugs at once are far better than two in a row.
 
 For the whole world, scientists estimate that 1.27 million people died in 2019 because bacteria were resistant. TB is only one of the illnesses in that number.
 
 ## Extra challenges
 
-- **Three drugs.** Calculate the chance for streptomycin, isoniazid and rifampicin together. How many patients would you need, before you expect one in whom all three fail?
-- **A forgotten week.** Give both drugs, but let the patient forget one of them in the second week. Follow four groups of bacteria: sensitive, resistant to one, to the other, and to both. What happens?
-- **The price of resistance.** Let resistant bacteria divide only 0.9 times a day when there is no drug. A patient has as many resistant as sensitive bacteria, and stops with the drug. After how many days is only 1% resistant?
-- **Stairs or a cliff.** In 2016, scientists let *E. coli* grow on a plate of 120 by 60 centimeters. On each part, there was more antibiotic than on the one before, up to 3000 times what normally stops them. The bacteria reached the end in 10 days. But they could not go directly from no antibiotic to the highest dose. Simulate it: every step needs one more mutation. Why are stairs so much easier than a cliff?
+**Three drugs.** Calculate the chance for streptomycin, isoniazid and rifampicin together. How many patients would you need, before you expect one in whom all three fail?
 
-Finished, or really stuck? There is a solution as well. Ask your parent or teacher: [this is where they find it](https://github.com/jquanta/jquanta-health#for-parents-and-teachers).
+<details>
+<summary>The answer</summary>
 
-## Where the numbers come from
+About **97 trillion**: 97 followed by twelve zeros. That is more than ten thousand times as many as all people on Earth. So if three drugs fail in a real patient, there is another reason: they were infected by bacteria that were resistant already, or the drugs didn't reach all bacteria all the time.
+
+</details>
+
+**A forgotten week.** A patient takes two drugs for four weeks, but forgets the second one for a week. At the start, 10 bacteria are resistant to the first drug, and 10 to the second. How many get resistant to one drug? How large is the chance that one gets resistant to both?
+
+<details>
+<summary>The answer</summary>
+
+| Forgotten | Most that are resistant to one drug | Resistant to both |
+|---|---|---|
+| Week 1 | 1,280 | 1 of 31,000 patients |
+| Week 2 | 10 | 1 of 3.9 million |
+| Weeks 2 and 3 | 1,280 | 1 of 31,000 |
+| Weeks 2, 3 and 4 | 163,840 | 1 of 240 |
+
+In the week with one drug, the bacteria that are resistant to it double every day. After one good week with both drugs, almost none of them are left, so one bad week does less harm. But two more bad weeks undo that.
+
+This program is too optimistic. It forgets the bacteria that hardly divide, and they survive a good week more easily.
+
+</details>
+
+**The price of resistance.** Without a drug, let resistant bacteria divide only 0.9 times a day, and the others once a day. A patient has as many resistant as sensitive bacteria, and stops with the drug. After how many days is only 1% resistant?
+
+<details>
+<summary>The answer</summary>
+
+After **67 days**. Every day, the sensitive bacteria get 7% ahead, and that adds up. So if everybody uses a drug less often, it can start to work better again. But the resistant bacteria don't disappear, and as soon as the drug comes back, they win.
+
+</details>
+
+**Stairs or a cliff.** In 2016, scientists let *E. coli* grow on a plate of 120 by 60 centimeters. On each part, there was more antibiotic than on the one before, up to 3,000 times what normally stops them. The bacteria reached the end in 10 days. But they could not go directly from no antibiotic to the highest dose. Calculate it with the numbers of streptomycin: every step needs one more mutation. Why are stairs so much easier than a cliff?
+
+<details>
+<summary>The answer</summary>
+
+| Mutations | On stairs | All at once |
+|---|---|---|
+| 2 | 96% | 1 in 340,000 |
+| 3 | 94% | 1 in 640 billion |
+| 4 | 93% | 1 in 1.4 × 10¹⁸ |
+
+On every step of the stairs, the few bacteria with one more mutation can grow until there are millions again. Then the next mutation is likely. On a cliff, one bacterium needs all of them before it starts. That's why a dose that is too low is dangerous: it's a step of the stairs.
+
+</details>
+
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
+
+## Where this comes from
 
 - **The trial of 1947, and the 35 of 41 patients:** [Streptomycin treatment of pulmonary tuberculosis](https://tbrieder.org/publications/classics/rm03047.pdf), Medical Research Council (1948).
 - **Two drugs, and how many bacteria there are:** [Origins of combination therapy for tuberculosis](https://journals.asm.org/doi/pdf/10.1128/mbio.01586-16) (2017).

@@ -2,6 +2,7 @@ package jquanta.health.exercises.level1;
 
 import jquanta.common.Probability;
 import jquanta.common.charts.SimpleChart;
+import jquanta.common.maps.GeoPlace;
 import jquanta.common.maps.GeoPolygon;
 import jquanta.common.maps.SimpleMap;
 import jquanta.health.care.ServicePoint;
@@ -13,6 +14,7 @@ import java.awt.Color;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 /**
@@ -53,6 +55,16 @@ public class WhichPump {
         dayChart().show();
         System.out.println("Fell ill before the handle was off: " + illBefore(HANDLE_OFF) + ", from that day on: "
                 + (illBefore(LocalDate.MAX) - illBefore(HANDLE_OFF)));
+
+        // Extra challenges
+        List<ServicePoint> others = PUMPS.subList(1, PUMPS.size());
+        for (ServicePoint pump : others) {
+            System.out.println("Without Broad Street, " + pump.name() + ": " + deaths(addressesNear(pump, others)));
+        }
+        for (ServicePoint pump : PUMPS.subList(0, 2)) {
+            System.out.printf("%s: %.1f deaths at an address%n", pump.name(), averageDeaths(pump));
+        }
+        System.out.printf("From the middle to the pump: %.0f m%n", middle().distanceTo(PUMPS.getFirst().place()).si);
     }
 
     /** Step 1: how many people died, at all addresses together. */
@@ -116,6 +128,33 @@ public class WhichPump {
             }
         }
         return ill;
+    }
+
+    /** Extra challenge: the addresses that have this pump as the nearest one, if there are only these pumps. */
+    static List<CholeraAddress> addressesNear(ServicePoint pump, List<ServicePoint> pumps) {
+        return ADDRESSES.stream().filter(address -> pumps.stream()
+                .min(Comparator.comparing(one -> distance(address, one).si)).orElseThrow().equals(pump)).toList();
+    }
+
+    static int deaths(List<CholeraAddress> addresses) {
+        return addresses.stream().mapToInt(CholeraAddress::deaths).sum();
+    }
+
+    /** Extra challenge: how many people died at one address around this pump, on average. */
+    static double averageDeaths(ServicePoint pump) {
+        List<CholeraAddress> addresses = addressesNear(pump, PUMPS);
+        return (double) deaths(addresses) / addresses.size();
+    }
+
+    /** Extra challenge: the average place of all people who died. */
+    static GeoPlace middle() {
+        double latitude = 0;
+        double longitude = 0;
+        for (CholeraAddress address : ADDRESSES) {
+            latitude += address.deaths() * address.place().latitude();
+            longitude += address.deaths() * address.place().longitude();
+        }
+        return new GeoPlace(latitude / allDeaths(), longitude / allDeaths());
     }
 
     static Length meters(double number) {

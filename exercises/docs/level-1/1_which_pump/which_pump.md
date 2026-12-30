@@ -1,23 +1,23 @@
 # Which pump made these people ill?
 
-**In September 1854, hundreds of people died in one small part of London, in ten days. Nobody knew why. One doctor drew a map, and saw it. Can you?**
+**In September 1854, hundreds of people died in one small part of London, in ten days. Where did the illness come from? You get the numbers of a doctor who was there.**
 
 ![A map without streets. Hundreds of red dots, for people who died, lie around one of the blue pumps](pumps.svg)
 
-The illness was cholera. It gives you such bad diarrhea that your body dries out, sometimes within a day. Most doctors believed that it came from bad air. John Snow, a doctor who lived close by, had another idea: it's in the water.
+The illness was cholera. It gives you such bad diarrhea that your body dries out, sometimes within a day. Most doctors believed that it came from bad air. John Snow, a doctor who lived close by, had another idea: it's in the water. He asked the families of the people who had died where they got their water. Later, he drew a map for his book. You get the addresses on that map, and you find out if he was right.
 
 - **Level:** 1, from about 13 years old
 - **Health:** how an illness spreads, and how you find out where it comes from
 - **Java:** loops that count, a method that finds the smallest, and dates
 - **You get:** the addresses of 489 people who died, eight pumps, and a map
 
-Guess first: look at the drawing. Which pump would you close?
-
 ## The science: ask where
 
-In 1854, most houses in London had no tap. You took a bucket to a pump in the street. Under it was a well, a deep hole with water.
+In 1854, most houses in London had no tap. You took a bucket to a pump in the street. Under it was a well: a deep hole with water in it.
 
 A doctor looks at one patient, and asks: *what* does this person have? Snow looked at all of them together, and asked: *where* do they live, *when* did they fall ill, and *what did they do* that others didn't? That is called **epidemiology**. It is still how people find out which food made a whole school ill.
+
+**Guess first:** on 8 September 1854, one of the pumps was closed. Of all the people who fell ill, how many were ill already before that day: **1 of 10**, **half of them** or **9 of 10**?
 
 ## Step 1: count the people
 
@@ -105,7 +105,7 @@ Is that enough to close the pump? Not yet. Maybe there are just more houses arou
 
 ## Step 4: closer is worse
 
-If the pump is guilty, there must be more deaths close to it, and few far away. Finish the method `deathsWithin`, and try it for the pump in Broad Street, with 50, 100, 150, 200, 250 and 300 meters.
+If the water of this pump made people ill, there must be many deaths close to it, and few far away. Finish the method `deathsWithin`, and try it for the pump in Broad Street, with 50, 100, 150, 200, 250 and 300 meters.
 
 <details>
 <summary>The answer</summary>
@@ -119,7 +119,7 @@ If the pump is guilty, there must be more deaths close to it, and few far away. 
 | 250 m | 483 |
 | 300 m | 488 |
 
-Within 200 meters, there are 92% of all deaths. At 300 meters, it's as good as over. London was much larger than that!
+92% of all deaths are within 200 meters. Farther than 300 meters away, there is only one. And London was much larger than that!
 
 </details>
 
@@ -127,7 +127,7 @@ Within 200 meters, there are 92% of all deaths. At 300 meters, it's as good as o
 
 A good detective also looks for the opposite: somebody who should have been ill, and wasn't. Snow found two groups, right next to the pump.
 
-- **The workhouse:** a home for poor people, with 535 of them. Only 5 died. In the streets around it, it was so bad that Snow expected more than 100.
+- **The workhouse:** a home for poor people, with 535 of them. Only 5 died. The streets around it were hit so hard that Snow expected more than 100.
 - **The brewery:** a factory for beer, with more than 70 workers. None of them got seriously ill.
 
 1. Finish the method `part`. Which part of the people in the workhouse died? And which part is 100 of 535?
@@ -148,7 +148,7 @@ A good detective also looks for the opposite: somebody who should have been ill,
 2. About **13**.
 3. The workhouse had its **own well**. And the workers in the brewery got **free beer**. Their boss thought that they never drank water at all. The brewery also had its own well.
 
-They breathed the same air as everybody else. So it wasn't the air.
+They breathed the same air as everybody else, but they drank something else. So it was probably the water, and not the air.
 
 </details>
 
@@ -176,7 +176,7 @@ That's the end of the story that people often tell. But you have the numbers of 
 1. On **1 September**, 143 people fell ill. On 8 September, there were only 12.
 2. **516** before, and only **55** from that day on. Of 45 others, Snow didn't know the first day.
 
-So it was almost over already. Many people had run away: Snow wrote that in the worst streets, more than three-quarters of them had left.
+So **9 of 10** were ill already, and it was almost over. Many people had run away: Snow wrote that in the worst streets, more than three-quarters of them had left.
 
 </details>
 
@@ -186,38 +186,59 @@ But maybe it stopped a second wave. A priest, Henry Whitehead, first wanted to p
 
 ## What it means for people
 
-People didn't believe Snow at first. The handle even came back when the cholera was gone. But some years later, London built [large sewers](https://en.wikipedia.org/wiki/London_sewer_system), so that dirty water didn't go into the drinking water anymore.
+Many people didn't believe Snow at first. The handle even came back when the cholera was gone. But some years later, London built [large sewers](https://en.wikipedia.org/wiki/London_sewer_system), so that dirty water didn't go into the drinking water anymore.
 
-It isn't gone from the world. Cholera still comes where people don't have clean water, for example after a war or a flood. It's easy to treat if you're in time: with clean water, sugar and salt. So a tap with clean water has saved more lives than most medicines.
+It isn't gone from the world. Cholera still comes where people don't have clean water, for example after a war or a flood. It's easy to treat if you're in time: with clean water, sugar and salt. But it's better if nobody gets ill, and for that, you need a tap with clean water.
 
 ## How sure is this?
 
+- **Exact:** which pump is the nearest, in a straight line.
 - **From real sources:** the addresses and the pumps on Snow's map, and the numbers in his book.
-- **Our choice:** the distance in a straight line. Snow did it better: he measured how far you had to *walk*, around the houses. He drew a line on his map with the places where two pumps were equally far. If there is no street in between, a pump that looks close can be far away.
-- **Not on the map:** the map has 489 deaths, but Snow's table has 616. He couldn't find every address.
-- **A map isn't a proof.** Where many people live, many people die, of anything. That is why step 5 is so strong: the same place, but other water.
+- **Our choice:** the straight line. Snow did it better: he looked at how far you had to *walk*, around the houses. He drew a line on his map through the places where two pumps were equally far. If there is no street in between, a pump that looks close can be far away.
+
+**Left out:**
+
+- Some of the people. The map has 489 deaths, but Snow's table has 616. He couldn't find every address.
+- How many people lived in every house. Where many people live, many people die, of anything.
+
+So a map alone isn't a proof. That is why step 5 is so strong: the same place, but other water.
 
 ## Extra challenges
 
-- **Without Broad Street.** Take that pump away from the list. Which pump gets the most now? Would you close the wrong one?
-- **Per address.** Is the *average* number of deaths at an address also larger around Broad Street?
-- **The middle.** Calculate the average latitude and longitude of all people who died. How far is that from the pump in Broad Street?
+**Without Broad Street.** Suppose that the pump in Broad Street isn't on your map. Take it away from the list. Which pump gets the most deaths now? Would you close the wrong one?
 
 <details>
-<summary>Some answers</summary>
+<summary>The answer</summary>
 
-- **Without Broad Street:** Crown Chapel gets 172, and South Soho 145. There is no clear winner anymore. A map can fool you if something is missing on it.
-- **Per address:** no! It's 2.0 deaths at an address around Broad Street, and 1.8 around Crown Chapel. There weren't more deaths in each house, but many more houses with deaths.
-- **The middle:** only **19 meters** from the pump.
+Crown Chapel gets the most: 172, or 35% of all deaths. South Soho has 145, and Bridle Street 121. So there is no clear winner anymore, and you would probably close the wrong pump. A map can fool you if something is missing on it.
 
 </details>
 
-Finished, or really stuck? There is a solution as well. Ask your parent or teacher: [this is where they find it](https://github.com/jquanta/jquanta-health#for-parents-and-teachers).
+**Per address.** Is the *average* number of deaths at one address also much larger around Broad Street than around Crown Chapel?
 
-## Where the numbers come from
+<details>
+<summary>The answer</summary>
+
+No, hardly: it's 2.0 around Broad Street, and 1.8 around Crown Chapel. There weren't many more deaths in each house, but there were many more houses with deaths.
+
+</details>
+
+**The middle.** Calculate the average latitude and longitude of all people who died. How far is that from the pump in Broad Street?
+
+<details>
+<summary>The answer</summary>
+
+Only **19 meters**. Don't forget to count an address with 5 deaths five times.
+
+</details>
+
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
+
+## Where this comes from
 
 - **The book:** John Snow, [On the Mode of Communication of Cholera](https://www.gutenberg.org/ebooks/72894), 1855. The workhouse, the brewery, the woman in Hampstead, the table with the days, and "it is impossible to decide".
 - **The map:** [Robin Wilson](https://blog.rtwilson.com/john-snows-cholera-data-in-more-formats/) put it on the computer, and the package [mdsr](https://github.com/mdsr-book/mdsr) shares it.
+- **Snow had his idea before he had his map:** [Map-making and myth-making in Broad Street](https://doi.org/10.1016/S0140-6736(00)02442-9), The Lancet (2000).
 - **The baby, the pit and the priest:** [the outbreak at Broad Street](https://epi-snow.ph.ucla.edu/Stream2_BSPoutbreak_f.html), University of California, Los Angeles, and [John Snow hunts the blue death](https://sciencehistory.org/distillations/john-snow-hunts-the-blue-death), Science History Institute.
 - **Cholera today:** the [World Health Organization](https://www.who.int/news-room/fact-sheets/detail/cholera).
 

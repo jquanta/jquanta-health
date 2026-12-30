@@ -22,6 +22,7 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Random;
 import java.util.function.IntFunction;
 import java.util.stream.IntStream;
 
@@ -93,6 +94,108 @@ public class EpidemicOnTheMap {
                 .forEach(row -> System.out.printf("%s: %.0f for every 100,000%n", row.province(), row.per100000()));
         System.out.println("The model, in the same order of towns: " + reachedInModel(normal));
         provinceChart().show();
+
+        // Extra challenges
+        for (String town : List.of("Groningen", "Amsterdam")) {
+            print("From " + town, epidemic(TOWNS.get(town), day -> Rules.NORMAL));
+        }
+        double[] south = new double[DISTRICTS.size()];
+        Arrays.setAll(south, i -> isInTheSouth(i) ? 0.5 : 1);
+        List<SirState[]> onlySouth = epidemicWithRegions(day -> day < 20 ? ALL_CONTACTS : south);
+        print("Only the south, from day 20", onlySouth);
+        for (boolean inSouth : new boolean[] {true, false}) {
+            System.out.printf("%s: infected %.1f%%, without a plan %.1f%%. Busiest day %d, and %d%n", inSouth ? "South" : "Others",
+                    100 * infected(onlySouth, inSouth), 100 * infected(normal, inSouth), busiestDay(onlySouth, inSouth),
+                    busiestDay(normal, inSouth));
+        }
+        for (int start : new int[] {1, 3, 10}) {
+            System.out.printf("Start with %d people: dies out in %.1f%% of the runs%n", start,
+                    100 * diesOut(start, 20_000, new Random()));
+        }
+    }
+
+    /** Extra challenge: everybody has all of their normal contacts, in every square. */
+    static final double[] ALL_CONTACTS = DISTRICTS.stream().mapToDouble(district -> 1).toArray();
+
+    /** Extra challenge: does this square lie within 60 kilometers of Tilburg? */
+    static boolean isInTheSouth(int square) {
+        return DISTRICTS.get(square).center().distanceTo(TILBURG).getInUnit(Length.Unit.km) <= 60;
+    }
+
+    /** Extra challenge: which part of the contacts people have can be different in every square. */
+    static List<SirState[]> epidemicWithRegions(IntFunction<double[]> contacts) {
+        SirState[] today = start(TILBURG);
+        List<SirState[]> days = new ArrayList<>();
+        for (int day = 0; day <= DAYS; day++) {
+            days.add(today);
+            today = next(today, contacts.apply(day));
+        }
+        return days;
+    }
+
+    /** People who meet half as many others are also met half as often. So they count for half, everywhere. */
+    static SirState[] next(SirState[] today, double[] contacts) {
+        int squares = today.length;
+        double[] contagious = new double[squares];
+        double[] people = new double[squares];
+        for (int from = 0; from < squares; from++) {
+            for (int to = 0; to < squares; to++) {
+                double part = contacts[from] * (from == to ? 1 - AWAY : AWAY * VISITS[from][to]);
+                contagious[to] += part * today[from].contagious();
+                people[to] += part * today[from].people();
+            }
+        }
+        SirState[] tomorrow = new SirState[squares];
+        for (int home = 0; home < squares; home++) {
+            double met = 0;
+            for (int to = 0; to < squares; to++) {
+                met += (home == to ? 1 - AWAY : AWAY * VISITS[home][to]) * contagious[to] / people[to];
+            }
+            tomorrow[home] = today[home].next(INFECTS * contacts[home] * DAY.divide(CONTAGIOUS).si * met, CONTAGIOUS);
+        }
+        return tomorrow;
+    }
+
+    /** Which part of the people in the south, or of all others, was infected up to the last day. */
+    static double infected(List<SirState[]> days, boolean inSouth) {
+        int[] squares = squares(inSouth);
+        return 1 - Arrays.stream(squares).mapToDouble(i -> days.getLast()[i].notInfected()).sum()
+                / Arrays.stream(squares).mapToDouble(i -> days.getLast()[i].people()).sum();
+    }
+
+    static int busiestDay(List<SirState[]> days, boolean inSouth) {
+        int[] squares = squares(inSouth);
+        return IntStream.range(0, days.size()).boxed().max(Comparator.comparingDouble(
+                day -> Arrays.stream(squares).mapToDouble(i -> days.get(day)[i].contagious()).sum())).orElseThrow();
+    }
+
+    private static int[] squares(boolean inSouth) {
+        return IntStream.range(0, DISTRICTS.size()).filter(i -> isInTheSouth(i) == inSouth).toArray();
+    }
+
+    /**
+     * Extra challenge: in which part of the runs the epidemic dies out by itself. Every contagious person infects others by chance,
+     * and gets better by chance. With 100 contagious people, it doesn't die out anymore.
+     */
+    static double diesOut(int start, int times, Random random) {
+        double partOfADay = DAY.divide(CONTAGIOUS).si;
+        double nobody = Math.exp(-INFECTS * partOfADay);
+        int gone = 0;
+        for (int i = 0; i < times; i++) {
+            int contagious = start;
+            while (contagious > 0 && contagious < 100) {
+                int tomorrow = 0;
+                for (int person = 0; person < contagious; person++) {
+                    for (double product = random.nextDouble(); product > nobody; product *= random.nextDouble()) {
+                        tomorrow++;
+                    }
+                    tomorrow += random.nextDouble() < partOfADay ? 0 : 1;
+                }
+                contagious = tomorrow;
+            }
+            gone += contagious == 0 ? 1 : 0;
+        }
+        return (double) gone / times;
     }
 
     /** Step 1: for the people of one square, which part of their contacts outside it is in every other square. */
@@ -147,12 +250,22 @@ public class EpidemicOnTheMap {
 
     /** Step 2: every day of the epidemic. The rules can be different on every day. */
     static List<SirState[]> epidemic(IntFunction<Rules> rules) {
+        return epidemic(TILBURG, rules);
+    }
+
+    /** The first day: nobody is contagious, only 100 people in this town. */
+    static SirState[] start(GeoPlace town) {
         SirState[] today = new SirState[DISTRICTS.size()];
         for (int i = 0; i < today.length; i++) {
             today[i] = SirState.start(DISTRICTS.get(i).people(), 0);
         }
-        int start = index(TILBURG);
+        int start = index(town);
         today[start] = SirState.start(DISTRICTS.get(start).people(), FIRST_CONTAGIOUS);
+        return today;
+    }
+
+    static List<SirState[]> epidemic(GeoPlace town, IntFunction<Rules> rules) {
+        SirState[] today = start(town);
         List<SirState[]> days = new ArrayList<>();
         for (int day = 0; day <= DAYS; day++) {
             days.add(today);

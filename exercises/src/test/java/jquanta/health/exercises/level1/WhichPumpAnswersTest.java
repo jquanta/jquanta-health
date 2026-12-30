@@ -61,4 +61,18 @@ public class WhichPumpAnswersTest {
     private static int illOn(int day) {
         return illBefore(LocalDate.of(1854, 9, day + 1)) - illBefore(LocalDate.of(1854, 9, day));
     }
+
+    @Test
+    public void testExtraChallenges() {
+        // Without the pump in Broad Street
+        List<ServicePoint> others = PUMPS.subList(1, PUMPS.size());
+        assertEquals(List.of(172, 29, 0, 145, 121, 0, 22),
+                others.stream().map(pump -> deaths(addressesNear(pump, others))).toList());
+        assertEquals(35, 100.0 * 172 / 489, 0.5);
+        // Deaths at every address
+        assertEquals(2.0, averageDeaths(BROAD_STREET), 0.05);
+        assertEquals(1.8, averageDeaths(PUMPS.get(1)), 0.05);
+        // The middle
+        assertEquals(19, middle().distanceTo(BROAD_STREET.place()).si, 0.5);
+    }
 }

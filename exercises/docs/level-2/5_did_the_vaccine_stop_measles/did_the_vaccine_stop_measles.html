@@ -115,8 +115,6 @@ babies that were born</a>, and the tests of a laboratory</li>
 <p>It helps if you did <a href="../1_measles_at_school/measles_at_school.html">How does measles go
 through a school?</a> first. There, you see how one child infects the
 others.</p>
-<p>Guess first: before the vaccine, how many people in England and Wales
-had measles in a normal year? And how many died of it?</p>
 <h2 id="the-science-counting-an-illness">The science: counting an
 illness</h2>
 <p>Measles is one of the most contagious illnesses that we know. Before
@@ -129,6 +127,11 @@ once: MMR, for measles, mumps and rubella. Then many more children got
 it.</p>
 <p>So we have three times to compare: before the vaccine, the first
 twenty years with it, and the years since MMR.</p>
+<p><strong>Guess first:</strong> in a normal year before the vaccine,
+about 800,000 babies were born in England and Wales. How many people
+with measles did the doctors report in such a year:
+<strong>4,000</strong>, <strong>40,000</strong> or
+<strong>400,000</strong>?</p>
 <h2 id="step-1-the-rhythm">Step 1: the rhythm</h2>
 <p>Open
 <code>exercises/src/main/java/jquanta/health/exercises/level2/MeaslesVaccine.java</code>
@@ -183,7 +186,7 @@ function that takes one number from a year.
 with measles, and <code>average(years, MeaslesYear::deaths)</code> is
 about the deaths.</li>
 <li>Use <code>printAverages</code> for 1958 to 1967, for 1969 to 1987,
-and for 1989 to 2025. Don&#39;t look at the deaths of every 1000 yet,
+and for 1989 to 2025. Don&#39;t look at the deaths of every 1,000 yet,
 because that&#39;s step 3.</li>
 <li>Show all years with <code>casesChart(1940, 2025).show()</code>.</li>
 </ol>
@@ -218,7 +221,8 @@ because that&#39;s step 3.</li>
 </tr>
 </tbody>
 </table>
-<p>Of every 80 people with measles in a year, about one is left.</p>
+<p>So before the vaccine, it was about <strong>400,000</strong> in a
+normal year. Of every 80 of them, about one is left.</p>
 <p>We left out 1968 and 1988, because in those years something new
 started.</p>
 </details>
@@ -249,7 +253,7 @@ and what didn&#39;t?</li>
 <th>Years</th>
 <th>People with measles, in a year</th>
 <th>Deaths, in a year</th>
-<th>Deaths of every 1000</th>
+<th>Deaths of every 1,000</th>
 </tr>
 </thead>
 <tbody>
@@ -316,10 +320,10 @@ of years.</p>
 <p>The UK Health Security Agency says for the whole United Kingdom: at
 least 20 million people with measles and 4,500 deaths prevented. You
 just found nearly the same numbers yourself.</p>
-<p>But look at what we supposed. Without the vaccine, care would have
-become better too, so maybe fewer people would have died than we
-calculated. An answer about a world that never was is always an
-estimate.</p>
+<p>But look at what we supposed. Also without the vaccine, doctors would
+have become better at treating measles, so maybe fewer people would have
+died than we calculated. An answer about a world that never was is
+always an estimate.</p>
 </details>
 
 <h2 id="step-5-how-many-were-there-really">Step 5: how many were there
@@ -433,37 +437,66 @@ be completely honest, and still answer another question than the one you
 asked.</p>
 <h2 id="how-sure-is-this">How sure is this?</h2>
 <ul>
+<li><strong>Exact:</strong> the averages, and what you count with
+them.</li>
 <li><strong>From real sources:</strong> the reports, the deaths, the
 babies and the tests. We didn&#39;t change any number.</li>
 <li><strong>Our choice:</strong> the years 1958 to 1967 as &quot;normal&quot;.
 With other years, you get another answer. Try it below.</li>
-<li><strong>A chart is no proof.</strong> A fall after 1968 could have
-another cause. But the number of ill people didn&#39;t go down in the 28
-years before. It went down twice: after the first vaccine, and again
-after MMR. And we know from research that the vaccine works: one dose
-protects about 93 of every 100 people, and two doses about 97.</li>
-<li><strong>Deaths count in the year when somebody registered
-them.</strong> Since 2000, some people died because of measles that they
+<li><strong>Not final:</strong> the reports of 2021 to 2025.</li>
+<li><strong>Careful:</strong> a death counts in the year when somebody
+registered it. Since 2000, some people died because of measles that they
 had long before, as a child.</li>
-<li><strong>The reports of 2021 to 2025</strong> aren&#39;t final yet.</li>
-<li><strong>Left out:</strong> more people live in England and Wales
-now, how many children got the vaccine in each year, and Scotland and
-Northern Ireland.</li>
 </ul>
-<h2 id="extra-challenges">Extra challenges</h2>
+<p><strong>Left out:</strong></p>
 <ul>
-<li><strong>Other normal years.</strong> Do step 4 again with 1950 to
-1957. Which answer changes the most, the ill people or the deaths?
-Why?</li>
-<li><strong>The lowest year.</strong> In which year were there the
-fewest reports? Do you believe it?</li>
-<li><strong>A year without a death.</strong> When was the first one? How
-many are there?</li>
+<li>How many people live in England and Wales. That number went up.</li>
+<li>How many children got the vaccine in each year.</li>
+<li>Scotland and Northern Ireland.</li>
 </ul>
-<p>Finished, or really stuck? There is a solution as well. Ask your
-parent or teacher: <a href="https://github.com/jquanta/jquanta-health#for-parents-and-teachers">this
-is where they find it</a>.</p>
-<h2 id="where-the-numbers-come-from">Where the numbers come from</h2>
+<p>A chart is no proof: a fall after 1968 could have another cause. But
+the number of ill people didn&#39;t go down in the 28 years before. It went
+down twice: after the first vaccine, and again after MMR. And we know
+from research that the vaccine works: one dose protects about 93 of
+every 100 people, and two doses about 97.</p>
+<h2 id="extra-challenges">Extra challenges</h2>
+<p><strong>Other normal years.</strong> Do step 4 again with 1950 to
+1957 as the normal years. Which answer changes the most, the ill people
+or the deaths? Why?</p>
+<details>
+<summary>The answer</summary>
+
+<p>The deaths. The answer goes from 4,494 to <strong>8,639</strong>,
+almost twice as many. The number of ill people only goes from 21.15 to
+<strong>23.01 million</strong>.</p>
+<p>Measles was already getting less deadly in those years, but not less
+common. So for the deaths, it matters a lot which years you call
+normal.</p>
+</details>
+
+<p><strong>The lowest year.</strong> In which year were there the fewest
+reports? Do you believe it?</p>
+<details>
+<summary>The answer</summary>
+
+<p>In 2021, with 360. In that year, people met few others because of
+COVID-19, so few people with measles makes sense. But the number itself
+can&#39;t be true: in step 6, you saw that England alone had 756.</p>
+</details>
+
+<p><strong>A year without a death.</strong> When was the first one? How
+many are there?</p>
+<details>
+<summary>The answer</summary>
+
+<p>The first one was <strong>1994</strong>. There are seven: 1994, 1996,
+2003, 2005, 2010, 2014 and 2015. In all the years from 1940 to 1993,
+somebody died of measles.</p>
+</details>
+
+<p>Finished, or really stuck? There is a solution as well, on the branch
+<code>solutions</code>. Ask your parent or teacher.</p>
+<h2 id="where-this-comes-from">Where this comes from</h2>
 <ul>
 <li><strong>The measles, the deaths and the tests:</strong> UK Health
 Security Agency, <a href="https://www.gov.uk/government/publications/measles-historic-confirmed-cases-notifications-and-deaths/measles-historic-confirmed-cases-notifications-and-deaths">Measles:

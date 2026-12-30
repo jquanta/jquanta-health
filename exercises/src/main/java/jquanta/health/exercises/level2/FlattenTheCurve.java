@@ -4,6 +4,7 @@ import jquanta.common.charts.SimpleChart;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.function.BiFunction;
 import java.util.function.IntToDoubleFunction;
 import org.djunits.quantity.Duration;
 
@@ -17,12 +18,22 @@ public class FlattenTheCurve {
 
         /** The next day, if people have this part of their normal contacts: 1 is all of them, 0.5 is half. */
         Day next(double contacts) {
-            double infected = contagious * INFECTS * contacts * partInOneDay(CONTAGIOUS) * notInfected / PEOPLE;
+            return next(contacts, INFECTS, IN_INTENSIVE_CARE);
+        }
+
+        Day next(double contacts, double infects, Duration inBed) {
+            double infected = contagious * infects * contacts * partInOneDay(CONTAGIOUS) * notInfected / PEOPLE;
             double noLongerContagious = contagious * partInOneDay(CONTAGIOUS);
             double arriving = noLongerContagious * NEEDS_INTENSIVE_CARE;
-            double leaving = inIntensiveCare * partInOneDay(IN_INTENSIVE_CARE);
+            double leaving = inIntensiveCare * partInOneDay(inBed);
             return new Day(notInfected - infected, contagious + infected - noLongerContagious,
                     immune + noLongerContagious, inIntensiveCare + arriving - leaving);
+        }
+
+        /** Some people who are not infected yet become immune by a vaccine. */
+        Day vaccinate(double people) {
+            double vaccinated = Math.min(people, notInfected);
+            return new Day(notInfected - vaccinated, contagious, immune + vaccinated, inIntensiveCare);
         }
     }
 
@@ -90,17 +101,67 @@ public class FlattenTheCurve {
         waves.addPoint("Beds", 0, BEDS);
         waves.addPoint("Beds", 250, BEDS);
         waves.show();
+
+        // Extra challenges
+        print("20 days in a bed", epidemic(300, (day, today) -> today.next(1, INFECTS, new Duration(20, Duration.Unit.day))));
+        List<Integer> starts = new ArrayList<>();
+        List<Day> onAndOff = onAndOff(730, starts);
+        print("On and off", onAndOff);
+        System.out.println(starts.size() + " times fewer contacts in two years, from day " + starts);
+        int normal = firstDayBackToNormal();
+        for (int day : new int[] {normal, normal - 7}) {
+            System.out.printf("A vaccine, and back to normal on day %d: at most %.0f in intensive care, on day %d%n", day,
+                    mostBeds(withVaccine(day)), busiestDay(withVaccine(day)));
+        }
+        print("Flu", epidemic(3000, (day, today) -> today.next(1, 1.3, IN_INTENSIVE_CARE)));
     }
 
     /** Every day of an epidemic. The function says which part of the normal contacts people have on a day. */
     static List<Day> epidemic(int days, IntToDoubleFunction contacts) {
+        return epidemic(days, (day, today) -> today.next(contacts.applyAsDouble(day)));
+    }
+
+    /** Every day of an epidemic. The function makes the next day from the number of a day and that day itself. */
+    static List<Day> epidemic(int days, BiFunction<Integer, Day, Day> next) {
         List<Day> all = new ArrayList<>();
         Day today = new Day(PEOPLE - FIRST_CONTAGIOUS, FIRST_CONTAGIOUS, 0, 0);
         for (int day = 0; day <= days; day++) {
             all.add(today);
-            today = today.next(contacts.applyAsDouble(day));
+            today = next.apply(day, today);
         }
         return all;
+    }
+
+    /** Extra challenge: 70% fewer contacts from 500 people in intensive care on, until there are fewer than 100. */
+    static List<Day> onAndOff(int days, List<Integer> starts) {
+        boolean[] careful = {false};
+        return epidemic(days, (day, today) -> {
+            if (!careful[0] && today.inIntensiveCare() > 500) {
+                careful[0] = true;
+                starts.add(day);
+            } else if (today.inIntensiveCare() < 100) {
+                careful[0] = false;
+            }
+            return today.next(careful[0] ? 0.3 : 1);
+        });
+    }
+
+    /** Extra challenge: from day 83 on, 100,000 vaccinations a day and 45% of the contacts, until this day. */
+    static List<Day> withVaccine(int normal) {
+        return epidemic(600, (day, today) -> {
+            double contacts = day < 23 || day >= normal ? 1 : day < 83 ? 0.3 : 0.45;
+            Day tomorrow = today.next(contacts);
+            return day < 83 ? tomorrow : tomorrow.vaccinate(100_000);
+        });
+    }
+
+    /** The first day on which everybody can have all contacts again, while the vaccinations go on. */
+    static int firstDayBackToNormal() {
+        int normal = 83;
+        while (mostBeds(withVaccine(normal)) > BEDS) {
+            normal++;
+        }
+        return normal;
     }
 
     /** Which part of a longer time one day is. A day of 6.5 days is 1/6.5. */

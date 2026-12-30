@@ -78,6 +78,60 @@ public class NearestIcu {
             System.out.printf("Patient %d: %s, %.0f km%n", patient, bed.name(),
                     COUNTRY.overLand(tilburg, COUNTRY.cellAt(bed.place())).getInUnit(Length.Unit.km));
         }
+
+        // Extra challenges
+        PopulationCell extra = bestNewPlace(plan);
+        System.out.printf("Hospital 77: %s, %d people more within 15 minutes%n", extra.center(),
+                newWithinReach(outside(plan), extra));
+        // At 80 km/h, you drive in 15 minutes as far as in 20 minutes at 60 km/h
+        System.out.printf("At 80 km/h, within 15 minutes: %.1f%%%n", 100 * partWithin(plan, new Duration(20, Duration.Unit.min)));
+        GeoPlace groningen = hospital("Groningen").place();
+        ServicePoint bed = bedFor(600, groningen);
+        System.out.printf("Patient 600 from Groningen: %s, %.0f km%n", bed.name(),
+                COUNTRY.overLand(groningen, COUNTRY.cellAt(bed.place())).getInUnit(Length.Unit.km));
+    }
+
+    static final Duration QUARTER = new Duration(15, Duration.Unit.min);
+
+    /** Extra challenge: the homes with a drive of more than 15 minutes. */
+    static List<PopulationCell> outside(Map<PopulationCell, ServicePoint> plan) {
+        return HOMES.stream().filter(home -> time(plan.get(home), home).gt(QUARTER)).toList();
+    }
+
+    /** Extra challenge: how many of these people have a drive of at most 15 minutes from a new hospital in this square. */
+    static int newWithinReach(List<PopulationCell> outside, PopulationCell place) {
+        GeoPlace center = place.center();
+        return people(outside.stream().filter(home -> COUNTRY.overLand(center, home).divide(SPEED).le(QUARTER)).toList());
+    }
+
+    /** A square, and how many people live in the circle around it. */
+    private record Circle(PopulationCell square, int people) {
+    }
+
+    /**
+     * Extra challenge: the best square for one more hospital. The way over land is never shorter than a straight line. So first
+     * count the people in a circle around every square, which is quick. The best square can't have fewer people in its circle
+     * than a square that we already know has within reach. So the slow part, the way over land, is left for a few squares only.
+     */
+    static PopulationCell bestNewPlace(Map<PopulationCell, ServicePoint> plan) {
+        List<PopulationCell> outside = outside(plan);
+        List<Circle> circles = SQUARES.parallelStream().map(square -> new Circle(square, peopleInCircle(outside, square)))
+                .sorted(Comparator.comparingInt(Circle::people).reversed()).toList();
+        int found = circles.stream().limit(10).mapToInt(circle -> newWithinReach(outside, circle.square())).max().orElseThrow();
+        List<PopulationCell> left = circles.stream().filter(circle -> circle.people() >= found).map(Circle::square).toList();
+        return left.parallelStream().max(Comparator.comparingInt(square -> newWithinReach(outside, square))).orElseThrow();
+    }
+
+    /** How many of these people live within 15 kilometers of this square, and a tiny bit more, to be safe. */
+    private static int peopleInCircle(List<PopulationCell> homes, PopulationCell square) {
+        double radius = 1.001 * SPEED.multiply(QUARTER).si;
+        int people = 0;
+        for (PopulationCell home : homes) {
+            double east = home.corner().x() - square.corner().x();
+            double north = home.corner().y() - square.corner().y();
+            people += east * east + north * north <= radius * radius ? home.people() : 0;
+        }
+        return people;
     }
 
     /** Step 1: the drive over land. */

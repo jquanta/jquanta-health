@@ -76,4 +76,23 @@ class MeaslesAtSchoolTest {
         assertEquals(0.81, immune, 0.005);
         assertEquals(2.8, CONTACTS * (1 - immune), 0.05);
     }
+
+    @Test
+    void stayAtHome() {
+        double[] sick = {75.9, 28.7, 8.6, 3.4, 2.0};
+        for (int i = 0; i < sick.length; i++) {
+            int immune = (70 + 5 * i) * STUDENTS / 100;
+            assertEquals(sick[i], averageSick(10_000, () -> outbreak(immune, 5, random)), 0.06 * sick[i]);
+        }
+        assertEquals(0.8, limit(5), 1e-9);
+    }
+
+    @Test
+    void oneClassTogether() {
+        assertEquals(629, STUDENTS - CLASS);
+        assertEquals(2.4, averageSick(10_000, () -> outbreakInClasses(false, random)), 0.1);
+        assertEquals(34, averageSick(2_000, () -> outbreakInClasses(true, random)), 0.1);
+        assertTrue(partWithAtLeast(20, 10_000, () -> outbreakInClasses(false, random)) < 0.002);
+        assertTrue(partWithAtLeast(20, 2_000, () -> outbreakInClasses(true, random)) > 0.998);
+    }
 }

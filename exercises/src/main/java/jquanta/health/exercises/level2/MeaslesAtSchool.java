@@ -3,8 +3,11 @@ package jquanta.health.exercises.level2;
 import jquanta.common.charts.SimpleChart;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 import java.util.Random;
+import java.util.function.Supplier;
+import java.util.stream.IntStream;
 import org.djunits.quantity.Duration;
 
 /**
@@ -91,6 +94,18 @@ public class MeaslesAtSchool {
         double immuneChildren = 0.77 * TWO_DOSES + (0.84 - 0.77) * ONE_DOSE;
         System.out.printf("The world in 2025: %.0f%% of the children immune, so one infects %.1f others%n",
                 100 * immuneChildren, CONTACTS * (1 - immuneChildren));
+
+        // Extra challenges
+        for (int percent : new int[] {70, 75, 80, 85, 90}) {
+            System.out.printf("Only 5 contacts, %d%% immune: %.1f sick on average%n", percent,
+                    averageSick(20_000, () -> outbreak(percent * STUDENTS / 100, 5, random)));
+        }
+        System.out.printf("34 not immune, spread over the school: %.1f sick. All in one class: %.1f sick%n",
+                averageSick(20_000, () -> outbreakInClasses(false, random)),
+                averageSick(20_000, () -> outbreakInClasses(true, random)));
+        System.out.printf("20 sick or more: spread %.1f%%, in one class %.1f%%%n",
+                100 * partWithAtLeast(20, 20_000, () -> outbreakInClasses(false, random)),
+                100 * partWithAtLeast(20, 20_000, () -> outbreakInClasses(true, random)));
     }
 
     /** Which part must be immune, so that one sick person infects fewer than one other. */
@@ -105,6 +120,10 @@ public class MeaslesAtSchool {
 
     /** The number of sick students in every round, until nobody is sick. */
     static List<Integer> outbreak(int immune, Random random) {
+        return outbreak(immune, CONTACTS, random);
+    }
+
+    static List<Integer> outbreak(int immune, int contacts, Random random) {
         State[] school = new State[STUDENTS];
         Arrays.fill(school, State.NOT_IMMUNE);
         Arrays.fill(school, 0, immune, State.IMMUNE);
@@ -114,19 +133,67 @@ public class MeaslesAtSchool {
         int sick = 1;
         while (sick > 0) {
             rounds.add(sick);
-            school = nextRound(school, random);
+            school = nextRound(school, contacts, random);
             sick = count(school, State.SICK);
         }
         return rounds;
     }
 
+    static final int CLASS = 34;
+    static final int CONTACTS_IN_CLASS = 10;
+
+    /** Extra challenge: 34 students are not immune, one of them is sick, and most contacts are in your own class. */
+    static List<Integer> outbreakInClasses(boolean together, Random random) {
+        List<State> places = new ArrayList<>(Collections.nCopies(STUDENTS, State.IMMUNE));
+        Collections.fill(places.subList(0, CLASS), State.NOT_IMMUNE);
+        places.set(0, State.SICK);
+        if (!together) {
+            Collections.shuffle(places, random);
+        }
+        State[] school = places.toArray(State[]::new);
+        List<Integer> rounds = new ArrayList<>();
+        while (count(school, State.SICK) > 0) {
+            rounds.add(count(school, State.SICK));
+            State[] next = school.clone();
+            for (int i = 0; i < school.length; i++) {
+                if (school[i] == State.SICK) {
+                    next[i] = State.IMMUNE;
+                    int first = i / CLASS * CLASS;
+                    int size = Math.min(CLASS, STUDENTS - first);
+                    for (int contact = 0; contact < CONTACTS; contact++) {
+                        int other = contact < CONTACTS_IN_CLASS ? first + random.nextInt(size) : random.nextInt(STUDENTS);
+                        if (school[other] == State.NOT_IMMUNE) {
+                            next[other] = State.SICK;
+                        }
+                    }
+                }
+            }
+            school = next;
+        }
+        return rounds;
+    }
+
+    /** How many students get sick on average, the first one included. */
+    static double averageSick(int times, Supplier<List<Integer>> outbreak) {
+        return IntStream.range(0, times).map(i -> total(outbreak.get())).average().orElseThrow();
+    }
+
+    /** In which part of the outbreaks this many students get sick, or more. */
+    static double partWithAtLeast(int sick, int times, Supplier<List<Integer>> outbreak) {
+        return (double) IntStream.range(0, times).filter(i -> total(outbreak.get()) >= sick).count() / times;
+    }
+
     /** Everybody who is sick meets 15 others, and is immune after that. */
     static State[] nextRound(State[] school, Random random) {
+        return nextRound(school, CONTACTS, random);
+    }
+
+    static State[] nextRound(State[] school, int contacts, Random random) {
         State[] next = school.clone();
         for (int i = 0; i < school.length; i++) {
             if (school[i] == State.SICK) {
                 next[i] = State.IMMUNE;
-                for (int contact = 0; contact < CONTACTS; contact++) {
+                for (int contact = 0; contact < contacts; contact++) {
                     int other = random.nextInt(school.length);
                     if (school[other] == State.NOT_IMMUNE) {
                         next[other] = State.SICK;

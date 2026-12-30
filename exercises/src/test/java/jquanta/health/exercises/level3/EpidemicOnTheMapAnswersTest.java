@@ -5,8 +5,10 @@ import jquanta.health.epidemics.SirState;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+import java.util.Random;
 import java.util.function.IntFunction;
 
 import static jquanta.health.exercises.level3.EpidemicOnTheMap.*;
@@ -80,5 +82,35 @@ public class EpidemicOnTheMapAnswersTest {
         assertEquals(day, busiestDay(days));
         assertEquals(most, 100 * contagious(days.get(day)) / PEOPLE, 0.05);
         assertEquals(infected, 100 * infected(days), 0.05);
+    }
+
+    @Test
+    public void testAnotherStart() {
+        check(epidemic(TOWNS.get("Groningen"), day -> Rules.NORMAL), 68, 21.4, 88.9);
+        check(epidemic(TOWNS.get("Amsterdam"), day -> Rules.NORMAL), 64, 21.9, 88.9);
+    }
+
+    @Test
+    public void testOnlyTheSouth() {
+        double[] south = new double[DISTRICTS.size()];
+        Arrays.setAll(south, i -> isInTheSouth(i) ? 0.5 : 1);
+        List<SirState[]> days = epidemicWithRegions(day -> day < 20 ? ALL_CONTACTS : south);
+        check(days, 70, 16.7, 74.9);
+        assertEquals(44.6, 100 * infected(days, true), 0.05);
+        assertEquals(88.8, 100 * infected(NORMAL, true), 0.05);
+        assertEquals(88.4, 100 * infected(days, false), 0.05);
+        assertEquals(88.9, 100 * infected(NORMAL, false), 0.05);
+        assertEquals(List.of(81, 62, 69, 66), List.of(busiestDay(days, true), busiestDay(NORMAL, true),
+                busiestDay(days, false), busiestDay(NORMAL, false)));
+        // With the same rules everywhere, it gives the same as the other calculation
+        assertEquals(infected(NORMAL), infected(epidemicWithRegions(day -> ALL_CONTACTS)), 1e-9);
+    }
+
+    @Test
+    public void testChance() {
+        Random random = new Random(1);
+        assertEquals(0.37, diesOut(1, 20_000, random), 0.012);
+        assertEquals(0.05, diesOut(3, 20_000, random), 0.006);
+        assertTrue(diesOut(10, 20_000, random) < 0.001);
     }
 }

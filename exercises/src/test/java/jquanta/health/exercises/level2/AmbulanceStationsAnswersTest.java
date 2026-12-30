@@ -12,6 +12,7 @@ import java.io.InputStream;
 import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
+import java.util.function.ToDoubleFunction;
 import java.util.stream.Stream;
 
 import static jquanta.health.exercises.level2.AmbulanceStations.*;
@@ -142,5 +143,31 @@ public class AmbulanceStationsAnswersTest {
 
     private static List<String> names(List<ServicePoint> stations) {
         return stations.stream().map(ServicePoint::name).toList();
+    }
+
+    @Test
+    public void testExtraChallenges() {
+        List<String> parts = List.of("92.6%", "94.6%", "95.9%", "97.0%", "98.0%", "98.8%", "99.2%");
+        for (int i = 6; i <= 12; i++) {
+            assertEquals(parts.get(i - 6), percent(peopleInTime(GREEDY.subList(0, i))));
+        }
+        // Three swimming pools
+        ToDoubleFunction<List<ServicePoint>> average = stations -> -averageTime(stations).si;
+        List<ServicePoint> pools = improve(greedy(3, average), average);
+        assertEquals(List.of("Middelburg", "Terneuzen", "Kloetinge"), names(pools));
+        assertTimes(11.1, 49, pools);
+        // Two hospitals
+        List<ServicePoint> fast = improve(greedy(2, average), average);
+        assertEquals(List.of("Lewedorp", "Terneuzen"), names(fast));
+        assertTimes(15.7, 53, fast);
+        ToDoubleFunction<List<ServicePoint>> longest = stations -> -longestTime(stations).si;
+        List<ServicePoint> nobodyTooFar = improve(greedy(2, longest), longest);
+        assertEquals(List.of("Hoek", "Anna Jacobapolder"), names(nobodyTooFar));
+        assertTimes(21.0, 40, nobodyTooFar);
+    }
+
+    private static void assertTimes(double average, double longest, List<ServicePoint> stations) {
+        assertEquals(average, averageTime(stations).getInUnit(Duration.Unit.min), 0.05);
+        assertEquals(longest, longestTime(stations).getInUnit(Duration.Unit.min), 0.5);
     }
 }

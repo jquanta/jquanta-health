@@ -93,4 +93,26 @@ public class NearestIcuAnswersTest {
         assertEquals(name, bed.name());
         assertEquals(km, COUNTRY.overLand(tilburg, COUNTRY.cellAt(bed.place())).getInUnit(Length.Unit.km), 0.5);
     }
+
+    @Test
+    public void testOneMoreHospital() {
+        PopulationCell best = bestNewPlace(PLAN);
+        assertEquals(127_620, newWithinReach(outside(PLAN), best));
+        assertEquals(0, best.people());
+        assertEquals(52.481, best.center().latitude(), 0.0005);
+        assertEquals(5.648, best.center().longitude(), 0.0005);
+        // A few kilometers from Biddinghuizen
+        assertEquals(4.3, best.center().distanceTo(new GeoPlace(52.454, 5.694)).getInUnit(Length.Unit.km), 0.5);
+        assertEquals(0.919, partWithin(PLAN, QUARTER) + 127_620.0 / people(HOMES), 0.0005);
+    }
+
+    @Test
+    public void testExtraChallenges() {
+        // At 80 km/h for 15 minutes, you get as far as at 60 km/h in 20 minutes
+        assertEquals(0.973, partWithin(PLAN, new Duration(20, Duration.Unit.min)), 0.0005);
+        GeoPlace groningen = hospital("Groningen").place();
+        ServicePoint bed = bedFor(600, groningen);
+        assertEquals("Zaans Medisch Centrum Zaandam", bed.name());
+        assertEquals(167, COUNTRY.overLand(groningen, COUNTRY.cellAt(bed.place())).getInUnit(Length.Unit.km), 0.5);
+    }
 }

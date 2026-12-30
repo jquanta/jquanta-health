@@ -17,6 +17,7 @@ The first version, with epidemics, hospitals and medicines, in nine exercises. F
 - [How does an epidemic travel across a country?](https://jquanta.dev/health/exercises/docs/level-3/1_an_epidemic_on_the_map/an_epidemic_on_the_map.html): let a virus travel over a map with a slider, close the roads, and compare it with the spring of 2020.
 - From JQuanta Biology: [How does measles go through a school?](https://jquanta.dev/health/exercises/docs/level-2/1_measles_at_school/measles_at_school.html), [What does flattening the curve change?](https://jquanta.dev/health/exercises/docs/level-2/2_flatten_the_curve/flatten_the_curve.html) and [How do bacteria beat an antibiotic?](https://jquanta.dev/health/exercises/docs/level-3/2_bacteria_that_beat_a_drug/bacteria_that_beat_a_drug.html)
 - From JQuanta Geography: [Where do you put five ambulance stations?](https://jquanta.dev/health/exercises/docs/level-2/3_ambulance_stations/ambulance_stations.html)
+- All nine exercises are easier to read. Each one begins with a guess, says how sure the answer is, and has an answer for every extra challenge.
 
 ### The website
 
