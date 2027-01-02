@@ -25,7 +25,7 @@ For amoxicillin, the half-life is **61.3 minutes**. After about an hour, you hav
 
 ## Step 1: one pill
 
-Open `exercises/src/main/java/jquanta/health/exercises/level1/ThreePillsAtOnce.java`. `Medicine.AMOXICILLIN` knows its `dose()`, so what is in one pill, and its `halfLife()`.
+Open `exercises/src/main/java/jquanta/health/exercises/level1/ThreePillsAtOnce.java`. [`Medicine.AMOXICILLIN`](https://github.com/jquanta/jquanta-health/blob/master/lib/src/main/java/jquanta/health/medicines/Medicine.java#L22-L23) knows its `dose()`, so what is in one pill, and its `halfLife()`.
 
 1. Finish the method `left`. How much is left of an amount, after some time?
 2. How much is left after 1, 2, 3 and so on, up to 8 hours?
@@ -149,7 +149,7 @@ So 39% can be enough to get better. The bacteria don't get the time to recover, 
 
 But some people get an antibiotic that they take only once a day, for three days. How is that possible?
 
-`Medicine.AZITHROMYCIN` is another antibiotic. Its half-life isn't one hour, but **68 hours**.
+[`Medicine.AZITHROMYCIN`](https://github.com/jquanta/jquanta-health/blob/master/lib/src/main/java/jquanta/health/medicines/Medicine.java#L26-L27) is another antibiotic. Its half-life isn't one hour, but **68 hours**.
 
 1. Take one pill a day, for three days: `everyHours(24, 3)`. How much is in your body after 0, 1, 2, 3 and 7 days?
 2. Draw it for 14 days, so 336 hours.
